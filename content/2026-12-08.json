@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T08:03:43+09:00",
+  "headline": {
+    "ko": "에이전트에 Chrome DevTools MCP 를 붙여 만든 화면을 직접 열어 보게 해 보세요.",
+    "en": "Hook up Chrome DevTools MCP so your agent can open and check the pages it builds."
+  },
+  "stats": { "total": 33, "youtube": 18, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-08-1",
+      "title": { "ko": "Chrome DevTools MCP", "en": "Chrome DevTools MCP" },
+      "what": {
+        "ko": "코딩 에이전트가 실제 Chrome 을 열고 페이지를 보고, 콘솔·네트워크·성능 정보를 읽을 수 있게 해 주는 MCP 서버예요.",
+        "en": "An MCP server that lets a coding agent drive a real Chrome window and read the page, console, network and performance data."
+      },
+      "use": {
+        "ko": "화면을 고친 뒤 에이전트에게 로컬 주소를 열어 스크린샷과 콘솔 오류를 직접 확인하게 할 때 써요.",
+        "en": "After a UI change, have the agent open your local URL and check the screenshot and console errors itself."
+      },
+      "tags": ["ui-review", "agent", "tooling"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": false,
+      "source": {
+        "title": "장님이던 AI에게 구글이 눈을 달아 줬다 #shorts  #ai #claudecode #클로드코드 #ai코딩",
+        "url": "https://www.youtube.com/watch?v=rQpT829l-To",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-08-2",
+      "title": { "ko": "diagram-design 스킬", "en": "diagram-design skill" },
+      "what": {
+        "ko": "에이전트가 그리는 도표의 모양을 다듬도록 지침을 묶은 Claude Code 스킬 저장소예요.",
+        "en": "A Claude Code skill repo with guidance for making the diagrams an agent draws look cleaner."
+      },
+      "use": {
+        "ko": "설계 문서나 화면 흐름도를 에이전트에게 맡길 때 스킬로 넣고, 넣기 전과 결과를 비교해 보세요.",
+        "en": "Add it when you ask the agent for flow or architecture diagrams, and compare the output with and without it."
+      },
+      "tags": ["skill-hook", "prompt"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "AI가 만드는 도표의 퀄리티를 극한으로 끌어올리는 스킬 #shorts  #ai #claudecode #클로드코드 #ai코딩",
+        "url": "https://www.youtube.com/watch?v=viqzhaVmLVg",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-08-3",
+      "title": { "ko": "만든 것과 기존 것을 나란히 돌려 비교하기", "en": "Run old and new side by side to verify" },
+      "what": {
+        "ko": "Anthropic 이 Claude Code 로 큰 이전 작업을 한 사례를 풀어 준 영상이에요. 에이전트가 만든 결과는 같은 요청을 기존 것과 새 것에 함께 보내 비교하며 검증했다고 해요.",
+        "en": "A video walking through how Anthropic used Claude Code on a large migration. It says agent output was checked by sending the same requests to the old and new versions and comparing them."
+      },
+      "use": {
+        "ko": "에이전트에게 화면이나 함수를 다시 짜게 할 때, 같은 입력을 옛 것과 새 것에 넣어 결과를 맞춰 보는 확인 단계를 지시에 넣어 보세요.",
+        "en": "When an agent rewrites a screen or function, add a step that feeds the same inputs to the old and new versions and compares the results."
+      },
+      "tags": ["agent", "prompt"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "How Anthropic Actually Uses Claude Code on Their Hardest Problems (Copy This)",
+        "url": "https://www.youtube.com/watch?v=I2uKGtp57r8",
+        "channel": "Cole Medin",
+        "kind": "youtube",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-08-4",
+      "title": { "ko": "stitch-skills", "en": "stitch-skills" },
+      "what": {
+        "ko": "google-labs-code 조직에 올라온 디자인용 에이전트 스킬 모음이에요. Google Stitch 와 이어 쓰는 것으로 보여요.",
+        "en": "A set of design-focused agent skills published under the google-labs-code org, apparently meant to work with Google Stitch."
+      },
+      "use": {
+        "ko": "에이전트로 화면 시안을 뽑을 때 스킬을 넣어 결과 차이를 보세요. Stitch 연결에 계정이 필요한지 먼저 확인하세요.",
+        "en": "Try it when generating screen drafts with an agent and compare the results. Check first whether the Stitch connection needs an account."
+      },
+      "tags": ["design-system", "skill-hook"],
+      "effort": "large",
+      "needsKey": true,
+      "claim": true,
+      "source": {
+        "title": "구글이 직접 공개한 바이브코딩 디자인 치트키 #shorts  #ai #claudecode #클로드코드 #ai코딩",
+        "url": "https://www.youtube.com/watch?v=eENrlFncYAU",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    }
+  ],
+  "skipped": 29,
+  "pickIndexes": [10, 4, 0, 5]
+}
