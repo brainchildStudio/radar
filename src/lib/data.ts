@@ -56,3 +56,54 @@ export function neighbors(issues: Issue[], date: string): { prev?: Issue; next?:
 const modules = import.meta.glob<Digest>('../../content/*.json', { eager: true, import: 'default' })
 
 export const issues: Issue[] = buildIssues(Object.values(modules))
+
+/* 메인 피드용: 날짜 묶음, 주 묶음, 분야 집계 */
+export interface Group {
+  key: string
+  /* 묶음에 든 호들, 최신이 앞 */
+  days: Issue[]
+  picks: { pick: Pick; date: string }[]
+  /* 거르기와 상관없이 묶음 전체 */
+  total: number
+  pickedAll: number
+}
+
+export function skippedOf(i: Issue): number {
+  return Math.max(0, i.stats.total - i.picks.length)
+}
+
+/* 월요일 시작 주의 월요일 날짜(UTC 기준 문자열) */
+export function weekStart(date: string): string {
+  const d = new Date(date + 'T00:00:00Z')
+  const back = (d.getUTCDay() + 6) % 7
+  d.setUTCDate(d.getUTCDate() - back)
+  return d.toISOString().slice(0, 10)
+}
+
+export function addDays(date: string, n: number): string {
+  const d = new Date(date + 'T00:00:00Z')
+  d.setUTCDate(d.getUTCDate() + n)
+  return d.toISOString().slice(0, 10)
+}
+
+/* tag 가 null 이면 전체. 고른 것이 없는 묶음은 뺀다 */
+export function groupFeed(list: Issue[], mode: 'day' | 'week', tag: string | null): Group[] {
+  const map = new Map<string, Group>()
+  for (const day of [...list].sort((a, b) => b.date.localeCompare(a.date))) {
+    const key = mode === 'day' ? day.date : weekStart(day.date)
+    const g = map.get(key) ?? { key, days: [], picks: [], total: 0, pickedAll: 0 }
+    g.days.push(day)
+    g.total += day.stats.total
+    g.pickedAll += day.picks.length
+    for (const pick of day.picks) if (!tag || pick.tags.includes(tag)) g.picks.push({ pick, date: day.date })
+    map.set(key, g)
+  }
+  return [...map.values()].filter((g) => g.picks.length > 0)
+}
+
+/* 분야별 고른 건수, 많은 순 */
+export function tagCounts(list: Issue[]): [string, number][] {
+  const c = new Map<string, number>()
+  for (const i of list) for (const p of i.picks) for (const t of p.tags) c.set(t, (c.get(t) ?? 0) + 1)
+  return [...c.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+}

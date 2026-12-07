@@ -56,3 +56,39 @@ describe('언어', () => {
     expect(formatDate('2026-12-07', 'en')).toContain('Dec')
   })
 })
+
+import { groupFeed, tagCounts, weekStart } from './data.ts'
+
+describe('메인 피드 묶음', () => {
+  const mk = (date: string, tags: string[][]): Digest => ({
+    ...d(date),
+    stats: { total: 10, youtube: 0, reddit: 0, hackernews: 10 },
+    picks: tags.map((t, i) => ({
+      id: date + i,
+      title: { ko: 'a', en: 'a' },
+      what: { ko: 'a', en: 'a' },
+      use: { ko: 'a', en: 'a' },
+      tags: t,
+      effort: 'small' as const,
+      needsKey: false,
+      claim: false,
+      source: { title: 't', url: 'u', channel: 'c', kind: 'hackernews' as const, lang: 'en' as const },
+    })),
+  })
+  const list = buildIssues([mk('2026-12-05', [['a']]), mk('2026-12-06', [['a', 'b']]), mk('2026-12-07', [['b']])])
+  it('월요일 시작 주', () => {
+    expect(weekStart('2026-12-07')).toBe('2026-12-07')
+    expect(weekStart('2026-12-06')).toBe('2026-11-30')
+  })
+  it('일 묶음은 최신이 앞, 주 묶음은 월요일로 합친다', () => {
+    expect(groupFeed(list, 'day', null).map((g) => g.key)).toEqual(['2026-12-07', '2026-12-06', '2026-12-05'])
+    const w = groupFeed(list, 'week', null)
+    expect(w.map((g) => [g.key, g.picks.length])).toEqual([['2026-12-07', 1], ['2026-11-30', 2]])
+  })
+  it('분야로 거르면 빈 묶음은 빠지고 전체 건수는 남는다', () => {
+    const g = groupFeed(list, 'day', 'b')
+    expect(g.map((x) => x.key)).toEqual(['2026-12-07', '2026-12-06'])
+    expect(g[1].pickedAll).toBe(1)
+    expect(tagCounts(list)).toEqual([['a', 2], ['b', 2]])
+  })
+})

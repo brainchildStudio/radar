@@ -25,3 +25,14 @@ export function formatDate(date: string, lang: Lang): string {
     weekday: lang === 'ko' ? 'long' : 'short',
   }).format(d)
 }
+
+function fmt(date: string, lang: Lang, o: Intl.DateTimeFormatOptions): string {
+  return new Intl.DateTimeFormat(lang === 'ko' ? 'ko-KR' : 'en-US', { timeZone: 'UTC', ...o }).format(new Date(date + 'T12:00:00Z'))
+}
+
+/* 12월 7일 / Dec 7 */
+export const monthDay = (date: string, lang: Lang) => fmt(date, lang, { month: lang === 'ko' ? 'long' : 'short', day: 'numeric' })
+/* 월요일 / Monday */
+export const weekday = (date: string, lang: Lang) => fmt(date, lang, { weekday: 'long' })
+/* 12월 / Dec */
+export const monthOnly = (date: string, lang: Lang) => fmt(date, lang, { month: lang === 'ko' ? 'long' : 'short' })

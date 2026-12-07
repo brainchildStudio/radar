@@ -1,9 +1,18 @@
-import { Route, Routes } from 'react-router'
+import { Route, Routes, useParams } from 'react-router'
+import { issues } from './lib/data.ts'
 import { Footer } from './components/Footer.tsx'
-import { IssuePage } from './components/IssuePage.tsx'
+import { FeedPage } from './components/FeedPage.tsx'
+import { StubPage } from './components/StubPage.tsx'
 import { TopBar } from './components/TopBar.tsx'
 import { UI } from './copy.ts'
 import { useLang } from './lib/i18n.tsx'
+
+/* RSS 링크(/d/<날짜>)는 피드에서 그날 묶음으로 내려 줘요 */
+function DayPage() {
+  const { date } = useParams()
+  if (!date || !issues.some((i) => i.date === date)) return <StubPage title={UI.lost} note={UI.lostNote} />
+  return <FeedPage focus={date} />
+}
 
 export function App() {
   const { t } = useLang()
@@ -14,9 +23,11 @@ export function App() {
       </a>
       <TopBar />
       <Routes>
-        <Route path="/" element={<IssuePage />} />
-        <Route path="/d/:date" element={<IssuePage />} />
-        <Route path="*" element={<IssuePage lost />} />
+        <Route path="/" element={<FeedPage />} />
+        <Route path="/d/:date" element={<DayPage />} />
+        <Route path="/archive" element={<StubPage title={UI.archive} note={UI.soon} />} />
+        <Route path="/about" element={<StubPage title={UI.about} note={UI.soon} />} />
+        <Route path="*" element={<StubPage title={UI.lost} note={UI.lostNote} />} />
       </Routes>
       <Footer />
     </>

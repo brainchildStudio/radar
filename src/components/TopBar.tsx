@@ -1,35 +1,41 @@
-import { Link } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, NavLink } from 'react-router'
 import { SITE, UI } from '../copy.ts'
 import { useLang } from '../lib/i18n.tsx'
 
-/* 머리줄: 로고 · 가운데 메뉴(지난 호·소개는 자리만) · 한/영 */
+/* 머리줄: 로고 · 가운데 메뉴 · 한/영. 스크롤하면 떠 있는 알약 모양으로 줄어든다 */
 export function TopBar() {
   const { t, lang, setLang, href } = useLang()
+  const [float, setFloat] = useState(false)
+  useEffect(() => {
+    const on = () => setFloat(window.scrollY > 16)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
   return (
-    <header className="top">
-      <div className="top-in">
-        <Link className="logo" to={href('/')}>
-          <img src="/fav-32.svg" alt="" width="26" height="26" />
-          <b>{t(SITE)}</b>
+    <header className={'top' + (float ? ' is-float' : '')}>
+      <div className="top-bar">
+        <Link className="logo" to={href('/')} aria-label={t(SITE)}>
+          <img src="/icon.webp" alt="" width="26" height="26" />
+          {t(SITE)}
         </Link>
         <nav className="nav" aria-label={t(UI.menu)}>
-          <Link to={href('/')} aria-current="page">
+          <NavLink to={href('/')} end>
             {t(UI.issue)}
-          </Link>
-          <span className="nav-off" aria-disabled="true" title={t(UI.soon)}>
-            {t(UI.archive)}
-          </span>
-          <span className="nav-off" aria-disabled="true" title={t(UI.soon)}>
-            {t(UI.about)}
-          </span>
+          </NavLink>
+          <NavLink to={href('/archive')}>{t(UI.archive)}</NavLink>
+          <NavLink to={href('/about')}>{t(UI.about)}</NavLink>
         </nav>
-        <div className="seg" role="group" aria-label={t(UI.lang)}>
-          <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>
-            EN
-          </button>
-          <button type="button" aria-pressed={lang === 'ko'} onClick={() => setLang('ko')}>
-            KO
-          </button>
+        <div className="gn-r">
+          <div className="lang" role="group" aria-label={t(UI.lang)}>
+            <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>
+              EN
+            </button>
+            <button type="button" aria-pressed={lang === 'ko'} onClick={() => setLang('ko')}>
+              KO
+            </button>
+          </div>
         </div>
       </div>
     </header>
