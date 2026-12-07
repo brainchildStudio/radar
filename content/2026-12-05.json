@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T08:10:00+09:00",
+  "headline": { "ko": "브랜드 디자인 규칙 파일을 코딩 에이전트에 넘겨 화면 분위기를 바꿔 보세요.", "en": "Hand a brand design-rules file to your coding agent and see how the look of your screens changes." },
+  "stats": { "total": 34, "youtube": 19, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-05-1",
+      "title": { "ko": "DESIGN.md 모음으로 브랜드 느낌 입히기", "en": "Brand looks via DESIGN.md files" },
+      "what": { "ko": "유명 브랜드의 디자인 규칙을 DESIGN.md 파일로 모아 둔 무료 저장소예요. 이 파일을 코딩 에이전트에 넘기면 화면이 해당 브랜드 느낌으로 바뀐다고 해요.", "en": "A free repository that collects well-known brands' design rules as DESIGN.md files. The video says handing one to a coding agent makes the screen look like that brand." },
+      "use": { "ko": "만들던 화면에 마음에 드는 DESIGN.md 하나를 붙여 넣고, 색·글자·간격이 어떻게 달라지는지 비교해 보세요.", "en": "Drop one DESIGN.md into a screen you are building and compare how colors, type, and spacing change." },
+      "tags": ["design-system", "prompt", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": { "title": "깃헙 스타 13만, AI 티 나는 웹사이트, 실제 브랜드 디자인으로 바꾸는 방법 알려줌 #shorts  #ai #claudecode #ai코딩 #클로드코드 #깃허브", "url": "https://www.youtube.com/watch?v=SxMgBaQqkk0", "channel": "MINDUNG", "kind": "youtube", "lang": "ko" }
+    },
+    {
+      "id": "2026-12-05-2",
+      "title": { "ko": "화면 없이 MCP로 3D 부품 만들기", "en": "3D parts from MCP, no 3D app" },
+      "what": { "ko": "forma-3d는 Blender 없이 명령어와 MCP로 3D 형상을 만드는 Rust 도구예요. Claude Code나 Codex 같은 에이전트에서 부를 수 있다고 소개돼요.", "en": "forma-3d is a Rust tool that builds 3D shapes from commands and MCP, with no Blender. The video shows it being called from agents like Claude Code or Codex." },
+      "use": { "ko": "앱이나 랜딩 페이지에 넣을 간단한 3D 소품을 에이전트에게 말로 시켜 만들어 보세요.", "en": "Ask your agent in plain words for a simple 3D prop to use in an app or landing page." },
+      "tags": ["tooling", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": { "title": "블렌더 없이 AI가 명령어로 3D 부품 만드는 도구 알려줌 #shorts", "url": "https://www.youtube.com/watch?v=5PslvKLAOQg", "channel": "MINDUNG", "kind": "youtube", "lang": "ko" }
+    }
+  ],
+  "skipped": 32,
+  "pickIndexes": [7, 8]
+}

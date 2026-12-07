@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "date": "2026-12-06",
+  "generatedAt": "2026-12-06T08:10:00+09:00",
+  "headline": { "ko": "자기 전에 합격 기준을 숫자로 적어 두고 에이전트에게 밤샘 작업을 맡겨 보세요.", "en": "Write your pass criteria as numbers before bed and let an agent work overnight." },
+  "stats": { "total": 23, "youtube": 8, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-06-1",
+      "title": { "ko": "합의 5줄로 밤샘 작업 맡기기", "en": "Overnight runs with a 5-line agreement" },
+      "what": { "ko": "작업 전에 합격 기준, 건드려도 되는 범위, 다른 눈으로 하는 검사를 정해 두고 /goal 과 /overnight 스킬로 밤새 돌리는 방법이에요. 아침에는 5칸 브리핑을 받아요.", "en": "Set the pass criteria, the allowed scope, and an independent check first, then run it overnight with /goal and an /overnight skill. You get a 5-part briefing in the morning." },
+      "use": { "ko": "화면 검수나 반복 수정처럼 끝 조건이 분명한 일 하나에 합의 5줄을 적어 밤에 돌려 보세요.", "en": "Pick one job with a clear end, like a screen review or repetitive fixes, write the 5 lines, and run it overnight." },
+      "tags": ["agent", "skill-hook", "prompt"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": false,
+      "source": { "title": "내가 빠져야 AI가 밤새 일합니다 (스킬 포함)", "url": "https://www.youtube.com/watch?v=IzIhztqYAMc", "channel": "허드의 AI딸깍", "kind": "youtube", "lang": "ko" }
+    },
+    {
+      "id": "2026-12-06-2",
+      "title": { "ko": "OpenAI mcpfs, MCP 파일시스템 도구", "en": "OpenAI mcpfs, MCP filesystem tools" },
+      "what": { "ko": "MCP로 파일시스템을 다루는 도구 모음으로, GitHub 저장소로 공개돼 있어요. 제목 기준 소개라 동작 방식은 저장소에서 확인해야 해요.", "en": "A set of MCP filesystem tools published as a GitHub repository. This is based on the title only, so check the repository for how it works." },
+      "use": { "ko": "에이전트가 프로젝트 파일을 읽고 쓰는 길을 MCP로 열어 두고, 지금 쓰는 방식과 견주어 보세요.", "en": "Expose your project files to an agent through MCP and compare it with how you give access today." },
+      "tags": ["tooling", "agent"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": { "title": "OpenAI mcpfs: MCP Filesystem Tools", "url": "https://news.ycombinator.com/item?id=50773105", "channel": "Hacker News", "kind": "hackernews", "lang": "en" }
+    },
+    {
+      "id": "2026-12-06-3",
+      "title": { "ko": "Mistral Vibe, 큰 코드베이스용 코딩 에이전트", "en": "Mistral Vibe, a coding agent for big codebases" },
+      "what": { "ko": "큰 코드베이스를 겨냥한 코딩 에이전트라고 소개된 제품이에요. 사용 모델과 요금은 제품 페이지에서 확인해야 해요.", "en": "A coding agent presented as built for large codebases. Check the product page for the model and pricing." },
+      "use": { "ko": "파일이 많은 프로젝트에서 같은 수정 요청을 지금 쓰는 에이전트와 나란히 시켜 보고 결과를 비교해 보세요.", "en": "On a project with many files, give it the same change request you gave your current agent and compare the results." },
+      "tags": ["agent", "tooling"],
+      "effort": "medium",
+      "needsKey": true,
+      "claim": true,
+      "source": { "title": "Mistral Vibe: The coding agent for chonky codebases", "url": "https://news.ycombinator.com/item?id=50774578", "channel": "Hacker News", "kind": "hackernews", "lang": "en" }
+    }
+  ],
+  "skipped": 20,
+  "pickIndexes": [2, 13, 10]
+}
