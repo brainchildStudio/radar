@@ -73,3 +73,126 @@ export const LANG_NAME: Record<string, L> = {
   ko: { ko: '한국어', en: 'Korean' },
   en: { ko: '영어', en: 'English' },
 }
+
+/* 지난 호 화면 */
+export const ARCHIVE = {
+  h1: { ko: '지난 호', en: 'Past issues' } as L,
+  lead: {
+    ko: '발행한 호를 날짜순으로 훑어봐요. 호를 누르면 그날 고른 것으로 내려가요.',
+    en: 'Scan every issue by date. Open one to jump to what was picked that day.',
+  } as L,
+  total: { ko: '발행', en: 'Issues' } as L,
+  picked: { ko: '써 볼 것', en: 'To try' } as L,
+  collected: { ko: '수집', en: 'Collected' } as L,
+  open: { ko: '이 호 보기', en: 'Open issue' } as L,
+  empty: { ko: '아직 지난 호가 없어요. 첫 호가 나오면 여기에 쌓여요.', en: 'No past issues yet. They will pile up here once the first one is out.' } as L,
+  latest: { ko: '최신', en: 'Latest' } as L,
+}
+
+/* 소개 화면(/about). 기준 설명은 공개판 스킬(radar-digest-public)과 public-feed-plan 의 사실만 옮긴 것 */
+export const ORIGIN = 'https://radar.brainchild.studio'
+
+export const ABOUT = {
+  h1: { ko: '써 볼 것만 고르는 피드', en: 'A feed of only what is worth trying' } as L,
+  lead: {
+    ko: '매일 아침 AI 도구와 디자인 소식을 모아서, 이번 주 안에 직접 해 볼 수 있는 것만 골라 싣는 피드예요.',
+    en: 'Every morning we gather news on AI tools and design, then keep only what you can try by hand within the week.',
+  } as L,
+  counts: { ko: '지금까지', en: 'So far' } as L,
+  nIssues: { ko: '발행한 호', en: 'Issues' } as L,
+  nCollected: { ko: '수집', en: 'Collected' } as L,
+  nPicked: { ko: '써 볼 것', en: 'To try' } as L,
+  sinceFirst: { ko: '첫 호', en: 'First issue' } as L,
+  flowH: { ko: '하루의 흐름', en: 'How a day works' } as L,
+  flow: [
+    {
+      t: { ko: '수집', en: 'Collect' },
+      d: {
+        ko: '유튜브 채널과 Hacker News 에서 새 글과 영상을 모아요.',
+        en: 'New posts and videos come in from YouTube channels and Hacker News.',
+      },
+    },
+    {
+      t: { ko: '고르기', en: 'Pick' },
+      d: {
+        ko: '모은 것의 요약을 아래 기준으로 읽고 써 볼 것과 넘긴 것으로 나눠요.',
+        en: 'Summaries of what came in are read against the criteria below and split into to try and skipped.',
+      },
+    },
+    {
+      t: { ko: '발행', en: 'Publish' },
+      d: {
+        ko: '그날의 호가 이 사이트와 RSS 에 올라와요. 자막과 본문은 싣지 않고 두세 줄 요약과 원문 링크만 둬요.',
+        en: 'The issue goes up here and in the RSS feed. No transcripts or full text, only a short summary and a link to the source.',
+      },
+    },
+  ] as { t: L; d: L }[],
+  readerH: { ko: '누구를 위한 피드인가', en: 'Who it is for' } as L,
+  reader: {
+    ko: 'AI 코딩 에이전트로 화면과 작은 서비스를 직접 만드는 디자이너와 1인 빌더예요. 디자인 시스템, 화면 검수, 프롬프트·스킬·훅, 배포, 작은 앱 만들기에 관심이 있는 사람을 떠올리며 골라요.',
+    en: 'Designers and solo builders who make screens and small services with AI coding agents. Picks are made with someone in mind who cares about design systems, UI review, prompts, skills and hooks, deploys and small apps.',
+  } as L,
+  criteriaH: { ko: '고르는 기준', en: 'How we pick' } as L,
+  keepH: { ko: '써 볼 것', en: 'To try' } as L,
+  keep: [
+    {
+      ko: '이번 주 안에 손으로 해 볼 수 있는 것',
+      en: 'Something you can do by hand within the week',
+    },
+    {
+      ko: '어떤 작업에 어떻게 쓰는지 한 문장으로 말할 수 있는 것',
+      en: 'Something you can describe in one sentence: which task, and how',
+    },
+    { ko: '하루 최대 5건, 중요한 순서', en: 'At most 5 a day, most important first' },
+  ] as L[],
+  dropH: { ko: '넘긴 것', en: 'Skipped' } as L,
+  drop: [
+    { ko: '일반 뉴스', en: 'General news' },
+    { ko: '투자, 인사, 실적 소식', en: 'Funding, hiring and earnings news' },
+    { ko: '근거 없는 순위와 비교', en: 'Rankings and comparisons with no basis' },
+    { ko: '홍보성 글', en: 'Promotional posts' },
+    { ko: '특정 회사 안에서만 쓰는 것', en: 'Things only usable inside one company' },
+    { ko: '독자와 거리가 먼 스택 전용 소식', en: 'News tied to a stack far from the reader' },
+  ] as L[],
+  metaH: { ko: '카드에 붙는 표시', en: 'Labels on each card' } as L,
+  metaNote: {
+    ko: '모든 써 볼 것에는 아래 표시가 붙어요. 고르는 쪽이 판단해서 달아요.',
+    en: 'Every pick carries these labels. They are set when the pick is made.',
+  } as L,
+  metaEffort: {
+    ko: '해 보는 데 드는 부담이에요. 작음, 보통, 큼 세 단계예요. 키, 서버, 로그인이 먼저 필요하면 큼으로 매겨요.',
+    en: 'How heavy it is to try. Three levels: small, medium, large. Anything that first needs a key, a server or a login is rated large.',
+  } as L,
+  metaKey: {
+    ko: '키, 서버, 로그인을 먼저 준비해야 해 볼 수 있다는 뜻이에요. 노력은 큼으로 함께 표시돼요.',
+    en: 'You have to set up a key, a server or a login before trying it. Effort is rated large as well.',
+  } as L,
+  metaClaimPost: {
+    ko: '글이 말하는 기능을 공식 문서나 릴리스 노트로 확인하지 못했다는 표시예요.',
+    en: 'The post describes a feature we could not confirm in official docs or release notes.',
+  } as L,
+  metaClaimVideo: {
+    ko: '영상이 말하는 기능을 공식 문서나 릴리스 노트로 확인하지 못했다는 표시예요.',
+    en: 'The video describes a feature we could not confirm in official docs or release notes.',
+  } as L,
+  metaTags: {
+    ko: '주제는 아래 아홉 가지 중 1~3개가 붙어요.',
+    en: 'Each pick gets one to three of these nine topics.',
+  } as L,
+  subH: { ko: '구독', en: 'Subscribe' } as L,
+  subNote: {
+    ko: 'RSS 리더에 주소를 넣으면 새 호가 올라올 때마다 받아 볼 수 있어요. 로그인은 필요 없어요.',
+    en: 'Add the address to an RSS reader and each new issue arrives on its own. No sign-in needed.',
+  } as L,
+  copy: { ko: '주소 복사', en: 'Copy address' } as L,
+  copied: { ko: '복사됨', en: 'Copied' } as L,
+  selected: { ko: '주소 선택됨, 직접 복사해 주세요', en: 'Address selected, please copy it yourself' } as L,
+  open: { ko: '열기', en: 'Open' } as L,
+  feedKo: { ko: '한국어 피드', en: 'Korean feed' } as L,
+  feedEn: { ko: '영어 피드', en: 'English feed' } as L,
+  madeH: { ko: '만든 곳', en: 'Made by' } as L,
+  madeNote: {
+    ko: '잘못된 정보나 고쳤으면 하는 점은 메일로 알려 주세요.',
+    en: 'Spotted a mistake or have a suggestion? Send us a note.',
+  } as L,
+}

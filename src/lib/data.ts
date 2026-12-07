@@ -107,3 +107,25 @@ export function tagCounts(list: Issue[]): [string, number][] {
   for (const i of list) for (const p of i.picks) for (const t of p.tags) c.set(t, (c.get(t) ?? 0) + 1)
   return [...c.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
 }
+
+/* 지난 호 화면용: 월별로 묶는다. 월은 최신이 앞, 안의 호도 최신이 앞 */
+export interface MonthGroup {
+  /* YYYY-MM */
+  key: string
+  days: Issue[]
+  picks: number
+  total: number
+}
+
+export function groupByMonth(list: Issue[]): MonthGroup[] {
+  const map = new Map<string, MonthGroup>()
+  for (const day of [...list].sort((a, b) => b.date.localeCompare(a.date))) {
+    const key = day.date.slice(0, 7)
+    const g = map.get(key) ?? { key, days: [], picks: 0, total: 0 }
+    g.days.push(day)
+    g.picks += day.picks.length
+    g.total += day.stats.total
+    map.set(key, g)
+  }
+  return [...map.values()]
+}

@@ -1,5 +1,7 @@
 import { Route, Routes, useParams } from 'react-router'
 import { issues } from './lib/data.ts'
+import { AboutPage } from './components/AboutPage.tsx'
+import { ArchivePage } from './components/ArchivePage.tsx'
 import { Footer } from './components/Footer.tsx'
 import { FeedPage } from './components/FeedPage.tsx'
 import { StubPage } from './components/StubPage.tsx'
@@ -25,8 +27,8 @@ export function App() {
       <Routes>
         <Route path="/" element={<FeedPage />} />
         <Route path="/d/:date" element={<DayPage />} />
-        <Route path="/archive" element={<StubPage title={UI.archive} note={UI.soon} />} />
-        <Route path="/about" element={<StubPage title={UI.about} note={UI.soon} />} />
+        <Route path="/archive" element={<ArchivePage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="*" element={<StubPage title={UI.lost} note={UI.lostNote} />} />
       </Routes>
       <Footer />
