@@ -2,54 +2,140 @@
   "version": 1,
   "date": "2026-12-07",
   "generatedAt": "2026-12-07T08:10:00+09:00",
-  "headline": { "ko": "AI가 만든 화면의 흔한 어색함 목록을 열어 보고, 내 화면 검수 기준에 더해 보세요.", "en": "Read a list of common LLM-made UI smells and add them to your own screen review checklist." },
-  "stats": { "total": 20, "youtube": 5, "reddit": 0, "hackernews": 15 },
+  "headline": {
+    "ko": "AI가 만든 화면의 흔한 어색함 목록을 열어 보고, 내 화면 검수 기준에 더해 보세요.",
+    "en": "Read a list of common LLM-made UI smells and add them to your own screen review checklist."
+  },
+  "stats": {
+    "total": 20,
+    "youtube": 5,
+    "reddit": 0,
+    "hackernews": 15
+  },
   "picks": [
     {
       "id": "2026-12-07-1",
-      "title": { "ko": "LLM 화면의 어색한 패턴과 피하는 법", "en": "LLM UI smells and how to avoid them" },
-      "what": { "ko": "LLM으로 만든 화면에서 자주 보이는 문제 패턴과 피하는 방법을 정리한 글이에요. 원문은 GitHub gist예요.", "en": "A write-up of problem patterns that often show up in LLM-made UIs and how to avoid them. The original is a GitHub gist." },
-      "use": { "ko": "목록을 화면 검수 체크리스트나 에이전트 지침에 옮겨 두고, 만든 화면을 한 번 훑어 보세요.", "en": "Copy the list into your screen review checklist or agent instructions and scan a screen you built." },
-      "tags": ["ui-review", "prompt"],
+      "title": {
+        "ko": "LLM 화면의 어색한 패턴과 피하는 법",
+        "en": "LLM UI smells and how to avoid them"
+      },
+      "what": {
+        "ko": "LLM으로 만든 화면에서 자주 보이는 문제 패턴과 피하는 방법을 정리한 글이에요. 원문은 GitHub gist예요.",
+        "en": "A write-up of problem patterns that often show up in LLM-made UIs and how to avoid them. The original is a GitHub gist."
+      },
+      "use": {
+        "ko": "목록을 화면 검수 체크리스트나 에이전트 지침에 옮겨 두고, 만든 화면을 한 번 훑어 보세요.",
+        "en": "Copy the list into your screen review checklist or agent instructions and scan a screen you built."
+      },
+      "tags": [
+        "ui-review",
+        "prompt"
+      ],
       "effort": "small",
       "needsKey": false,
       "claim": true,
-      "source": { "title": "LLM UI smells and how to avoid them", "url": "https://news.ycombinator.com/item?id=50783703", "channel": "Hacker News", "kind": "hackernews", "lang": "en" }
+      "source": {
+        "title": "LLM UI smells and how to avoid them",
+        "url": "https://news.ycombinator.com/item?id=50783703",
+        "channel": "Hacker News",
+        "kind": "hackernews",
+        "lang": "en"
+      }
     },
     {
       "id": "2026-12-07-2",
-      "title": { "ko": "디자인 쪽 AI 도구 모음에서 하나 골라 써 보기", "en": "Pick one design-side tool from a trending list" },
-      "what": { "ko": "깃허브 트렌딩에서 고른 AI 도구 12개를 소개하는 영상이에요. 디자인과 화면에 가까운 것으로 Chrome DevTools MCP, OpenUI, Stitch Skills, diagram-design, awesome-design-md가 나와요.", "en": "A video of 12 AI tools picked from GitHub trending. The ones close to design and screens are Chrome DevTools MCP, OpenUI, Stitch Skills, diagram-design, and awesome-design-md." },
-      "use": { "ko": "그중 Chrome DevTools MCP 하나만 에이전트에 연결해, 만든 화면의 콘솔 오류와 레이아웃을 에이전트가 직접 보게 해 보세요.", "en": "Connect just Chrome DevTools MCP to your agent and let it inspect console errors and layout of a screen you built." },
-      "tags": ["tooling", "ui-review", "agent"],
+      "title": {
+        "ko": "디자인 쪽 AI 도구 모음에서 하나 골라 써 보기",
+        "en": "Pick one design-side tool from a trending list"
+      },
+      "what": {
+        "ko": "깃허브 트렌딩에서 고른 AI 도구 12개를 소개하는 영상이에요. 디자인과 화면에 가까운 것으로 Chrome DevTools MCP, OpenUI, Stitch Skills, diagram-design, awesome-design-md가 나와요.",
+        "en": "A video of 12 AI tools picked from GitHub trending. The ones close to design and screens are Chrome DevTools MCP, OpenUI, Stitch Skills, diagram-design, and awesome-design-md."
+      },
+      "use": {
+        "ko": "그중 Chrome DevTools MCP 하나만 에이전트에 연결해, 만든 화면의 콘솔 오류와 레이아웃을 에이전트가 직접 보게 해 보세요.",
+        "en": "Connect just Chrome DevTools MCP to your agent and let it inspect console errors and layout of a screen you built."
+      },
+      "tags": [
+        "tooling",
+        "ui-review",
+        "agent"
+      ],
       "effort": "small",
       "needsKey": false,
       "claim": true,
-      "source": { "title": "앤드류 응부터 수학 난제까지, 요즘 주목받는 AI 도구들을 모았습니다", "url": "https://www.youtube.com/watch?v=O_mDRjTkVoY", "channel": "MINDUNG", "kind": "youtube", "lang": "ko" }
+      "source": {
+        "title": "앤드류 응부터 수학 난제까지, 요즘 주목받는 AI 도구들을 모았습니다",
+        "url": "https://www.youtube.com/watch?v=O_mDRjTkVoY",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
     },
     {
       "id": "2026-12-07-3",
-      "title": { "ko": "구독 서비스 한 개를 배포와 결제까지 따라 만들기", "en": "Build a subscription app through deploy and payments" },
-      "what": { "ko": "Claude로 구독료 관리 웹 서비스를 만들고, 서버 배포, 회원 DB, 자동결제, 보안 점검까지 따라 하는 튜토리얼이에요. 요청문 예시 일곱 개가 본문에 있어요.", "en": "A tutorial that builds a subscription-tracking web service with Claude and follows it through deploy, a user database, recurring payments, and a security check. The description includes seven example prompts." },
-      "use": { "ko": "결제는 빼고 배포와 회원 DB 단계까지만 따라 해서, 작은 서비스가 Vercel에 올라가는 흐름을 한 번 익혀 보세요.", "en": "Skip payments and follow only the deploy and user database steps to learn how a small service gets onto Vercel." },
-      "tags": ["app", "deploy"],
+      "title": {
+        "ko": "구독 서비스 한 개를 배포와 결제까지 따라 만들기",
+        "en": "Build a subscription app through deploy and payments"
+      },
+      "what": {
+        "ko": "Claude로 구독료 관리 웹 서비스를 만들고, 서버 배포, 회원 DB, 자동결제, 보안 점검까지 따라 하는 튜토리얼이에요. 요청문 예시 일곱 개가 본문에 있어요.",
+        "en": "A tutorial that builds a subscription-tracking web service with Claude and follows it through deploy, a user database, recurring payments, and a security check. The description includes seven example prompts."
+      },
+      "use": {
+        "ko": "결제는 빼고 배포와 회원 DB 단계까지만 따라 해서, 작은 서비스가 Vercel에 올라가는 흐름을 한 번 익혀 보세요.",
+        "en": "Skip payments and follow only the deploy and user database steps to learn how a small service gets onto Vercel."
+      },
+      "tags": [
+        "app",
+        "deploy"
+      ],
       "effort": "large",
       "needsKey": true,
       "claim": false,
-      "source": { "title": "클로드 바이브코딩 구독서비스 제작편 | A-Z까지 따라 할 수 있도록 지도한장으로 끝내기", "url": "https://www.youtube.com/watch?v=U9HcbNs_h6g", "channel": "혼잡스", "kind": "youtube", "lang": "ko" }
+      "source": {
+        "title": "클로드 바이브코딩 구독서비스 제작편 | A-Z까지 따라 할 수 있도록 지도한장으로 끝내기",
+        "url": "https://www.youtube.com/watch?v=U9HcbNs_h6g",
+        "channel": "혼잡스",
+        "kind": "youtube",
+        "lang": "ko"
+      }
     },
     {
       "id": "2026-12-07-4",
-      "title": { "ko": "프롬프트 캐싱으로 에이전트 비용 줄이기", "en": "Cut agent cost with prompt caching" },
-      "what": { "ko": "프롬프트 캐싱으로 에이전트 비용을 약 3배 줄였지만 이후 테스트 문제가 생겼다는 후속 글이에요. 제목 기준 소개예요.", "en": "A follow-up post saying prompt caching cut agent cost about 3x, after which tests started to break. This is based on the title only." },
-      "use": { "ko": "반복해서 같은 긴 지침을 보내는 에이전트가 있다면, 캐싱을 켠 뒤 비용과 테스트 결과를 함께 확인해 보세요.", "en": "If an agent resends the same long instructions, turn on caching and check both cost and test results." },
-      "tags": ["agent", "tooling"],
+      "title": {
+        "ko": "프롬프트 캐싱으로 에이전트 비용 줄이기",
+        "en": "Cut agent cost with prompt caching"
+      },
+      "what": {
+        "ko": "프롬프트 캐싱으로 에이전트 비용을 약 3배 줄였지만 이후 테스트 문제가 생겼다는 후속 글이에요. 제목 기준 소개예요.",
+        "en": "A follow-up post saying prompt caching cut agent cost about 3x, after which tests started to break. This is based on the title only."
+      },
+      "use": {
+        "ko": "반복해서 같은 긴 지침을 보내는 에이전트가 있다면, 캐싱을 켠 뒤 비용과 테스트 결과를 함께 확인해 보세요.",
+        "en": "If an agent resends the same long instructions, turn on caching and check both cost and test results."
+      },
+      "tags": [
+        "agent",
+        "tooling"
+      ],
       "effort": "medium",
       "needsKey": true,
       "claim": true,
-      "source": { "title": "Prompt caching made my AI agents 3x cheaper, then the tests started biting", "url": "https://news.ycombinator.com/item?id=50787527", "channel": "Hacker News", "kind": "hackernews", "lang": "en" }
+      "source": {
+        "title": "Prompt caching made my AI agents 3x cheaper, then the tests started biting",
+        "url": "https://news.ycombinator.com/item?id=50787527",
+        "channel": "Hacker News",
+        "kind": "hackernews",
+        "lang": "en"
+      }
     }
   ],
   "skipped": 16,
-  "pickIndexes": [5, 2, 1, 17]
+  "pickIndexes": [
+    5,
+    2,
+    1,
+    17
+  ]
 }
