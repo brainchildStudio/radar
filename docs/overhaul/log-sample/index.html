@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko" class="pg-log">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>테크 레이더 | 오늘 써 볼 것</title>
+<link rel="stylesheet" href="fonts/pretendard.css">
+<style>@keyframes log-rise{from{opacity:0;transform:translateY(6px)}}
+html.pg-log{
+--bg:#0a0b0e;--s1:#111318;--s2:#181b22;--s3:#20242d;
+--ln:rgba(255,255,255,.09);--ln2:rgba(255,255,255,.16);
+--ink:#f3f5f8;--mut:#a6adb9;--faint:#7d8492;
+--w:#3fd0dd;--sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+--pad:32px;--top:78px;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--w);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1304px;margin:0 auto;padding:0 var(--pad)}
+.seg{display:flex;padding:3px;border:1px solid var(--ln2);border-radius:99px;font-size:12.5px}
+.seg button{min-height:44px;min-width:44px;padding:5px 12px;border-radius:99px;color:var(--faint);font-weight:600;line-height:1.5}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:700}
+
+/* top bar (studio nav.css) */
+.top{--gn-h:54px;--gn-ease:cubic-bezier(.22,.8,.24,1);--gn-dur:.4s;--gn-face:color-mix(in srgb,var(--s2) 85%,var(--s3));--gn-hover:rgb(255 255 255/.07);position:relative;z-index:50;height:76px}
+.top-bar{position:fixed;top:14px;left:0;right:0;margin:0 auto;width:min(1240px,calc(100% - var(--pad)*2));height:var(--gn-h);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0;border-radius:14px;background-color:color-mix(in srgb,var(--gn-face) 0%,transparent);box-shadow:0 0 0 rgba(0,0,0,0);transition:width var(--gn-dur) var(--gn-ease),top var(--gn-dur) var(--gn-ease),padding var(--gn-dur) var(--gn-ease),background-color var(--gn-dur) var(--gn-ease),box-shadow var(--gn-dur) var(--gn-ease)}
+.top.is-float .top-bar{top:12px;width:min(760px,calc(100% - 24px));padding:0 9px 0 20px;background-color:var(--gn-face);box-shadow:0 26px 60px -18px rgba(0,0,0,.85),0 6px 18px -6px rgba(0,0,0,.6)}
+.top .logo{justify-self:start;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;letter-spacing:-.02em;font-size:16px;white-space:nowrap}
+.top .logo img{width:26px;height:26px;border-radius:7px}
+.top .nav{display:flex;gap:4px;font-size:14.5px;color:var(--mut)}
+.top .nav a{display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:9px;font-weight:500;transition:background-color .15s,color .15s}
+.top .nav a:hover{background:var(--gn-hover);color:var(--ink)}
+.top .nav a[aria-current]{color:var(--ink);font-weight:650}
+.gn-r{justify-self:end;display:flex;align-items:center;gap:8px}
+.top .lang{display:flex;padding:3px;border-radius:10px;background:rgb(255 255 255/.06);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;line-height:1.5}
+.top .lang button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;border-radius:7px;color:var(--mut);font-weight:500}
+.top .lang button:hover{color:var(--ink)}
+.top .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:700}
+
+/* hero */
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.lead-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:64px;align-items:end;padding-block:88px 56px}
+.lead-in h1{margin-top:18px;font-size:clamp(44px,6vw,84px);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+.lead{margin-top:22px;max-width:46ch;font-size:18px;line-height:1.6;color:var(--mut)}
+.stats{display:flex;gap:36px;margin-top:40px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.stats div:nth-child(2) b{color:var(--w)}
+.stats span{margin-top:4px;font-size:13px;color:var(--faint)}
+.rss{display:inline-flex;align-items:center;gap:8px;height:44px;margin-top:32px;padding:0 15px 0 12px;border-radius:99px;border:1px solid var(--ln2);font-size:13.5px;font-weight:600;color:var(--mut)}
+.rss:hover{border-color:var(--mut);color:var(--ink)}
+.rss svg{width:15px;height:15px}
+.rss code{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--faint)}
+
+.strip{padding:22px 24px 18px;border-radius:22px;border:1px solid var(--ln);background:var(--s1)}
+.strip-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:13px;color:var(--mut)}
+.strip-h span:last-child{font-family:var(--mono);font-size:12px;color:var(--faint);white-space:nowrap}
+.strip ol{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:28px;margin-top:20px;align-items:end;padding:0 16px}
+.sd{position:relative;display:flex;flex-direction:column;align-items:stretch;width:100%;padding-bottom:20px}
+.sd-n{margin-bottom:10px;font-family:var(--mono);font-size:11.5px;line-height:1;color:var(--faint);text-align:center;font-variant-numeric:tabular-nums}
+.sd-n b{color:var(--w);font-weight:600}
+.sd-stack{width:76px;margin:0 auto;display:flex;flex-direction:column-reverse;gap:3px;min-height:153px;justify-content:flex-start;padding:4px 0 8px;border-bottom:1px solid var(--ln)}
+.sd-stack i{height:9px;border-radius:2.5px;background:var(--w)}
+.sd-stack i.is-off{background:var(--s3)}
+.sd-d{margin-top:8px;font-family:var(--mono);font-size:11px;line-height:1;color:var(--mut);text-align:center}
+.sd-m{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-family:var(--mono);font-size:10px;line-height:1;letter-spacing:.08em;color:var(--faint);white-space:nowrap}
+.legend{display:flex;gap:20px;margin-top:14px;font-size:12px;color:var(--faint)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:7px;border-radius:2px;background:var(--w)}
+.legend i.is-off{background:var(--s3)}
+
+/* chips */
+.bar.is-stuck::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:calc(var(--top) + 1px);background:var(--bg)}
+#bar-mark{height:1px;margin-bottom:-1px}
+.bar{position:sticky;top:var(--top);z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-block:1px solid var(--ln)}
+.bar .wrap{display:flex;align-items:center;gap:8px;height:64px;overflow-x:auto;scrollbar-width:none}
+.bar .wrap::-webkit-scrollbar{display:none}
+.fc{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 13px 0 16px;border-radius:99px;border:1px solid var(--ln);color:var(--mut);font-size:14.5px;font-weight:600;white-space:nowrap;flex:none;transition:border-color .15s,color .15s,background .15s}
+.fc:hover{color:var(--ink);border-color:var(--ln2)}
+.fc-c{font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--faint);font-variant-numeric:tabular-nums}
+.fc[aria-pressed="true"]{color:var(--ink);border-color:var(--w);background:color-mix(in srgb,var(--w) 13%,transparent)}
+.fc[aria-pressed="true"] .fc-c{color:var(--w)}
+.fc[data-filter="all"][aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fc[data-filter="all"][aria-pressed="true"] .fc-c{color:var(--s3)}
+
+/* list */
+.list{padding:0 0 120px;scroll-margin-top:var(--top)}
+.lbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 0 8px}
+.result{font-size:14.5px;color:var(--mut)}
+.result b{color:var(--ink);font-weight:650}
+.gsel{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--faint)}
+.grp{display:grid;grid-template-columns:330px minmax(0,1fr);border-top:1px solid var(--ln);margin-top:20px}
+.grp-s{position:sticky;top:calc(var(--top) + 64px);padding:26px 24px 28px 0}
+.grp h2{font-size:30px;line-height:1.15;letter-spacing:-.03em;font-weight:800;font-variant-numeric:tabular-nums}
+.grp-m{display:flex;gap:10px;align-items:baseline;margin-top:6px;font-size:14px;color:var(--faint)}
+.grp-m b{font-size:13.5px;font-weight:600;color:var(--mut)}
+.mix{display:flex;gap:2px;width:132px;height:4px;margin-top:18px}
+.mix i{flex:1 0 0;border-radius:2px;background:var(--w)}
+.mix i.is-off{background:var(--s3)}
+.mix-t{margin-top:8px;font-size:12.5px;color:var(--faint)}
+.rows{padding:10px 0 0}
+.rows li+li{border-top:1px solid var(--ln)}
+.rows li{animation:log-rise .32s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*22ms)}
+.row{display:block;margin:0 -14px;padding:22px 14px 24px;border-radius:12px;transition:background .15s}
+.row:hover{background:var(--s1)}
+.r-t{font-size:18px;line-height:1.4;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.r-w{margin-top:6px;max-width:64ch;font-size:15.5px;line-height:1.55;color:var(--mut)}
+.r-u{display:flex;align-items:baseline;gap:12px;margin-top:12px;max-width:68ch;font-size:15.5px;line-height:1.55;color:#d3d8e0}
+.r-l{flex:none;padding:1px 9px;border-radius:99px;border:1px solid color-mix(in srgb,var(--w) 45%,transparent);color:var(--w);font-size:12px;font-weight:600;line-height:1.6;white-space:nowrap}
+.r-m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+.r-m>span+span::before,.r-m .m-src{}
+.m-src{display:inline-flex;align-items:center;gap:4px;color:var(--mut)}
+.m-src:hover{color:var(--w)}
+.m-src svg{width:10px;height:10px}
+.claim{padding:0 8px;border:1px solid var(--ln2);border-radius:99px;line-height:1.7;font-family:var(--sans);font-size:11.5px;color:var(--mut)}
+.r-tags{margin-left:auto;font-family:var(--sans);font-size:12px}
+.end{display:flex;align-items:center;gap:12px;margin-top:20px;padding:24px 0 0 330px;border-top:1px solid var(--ln);font-size:14px;color:var(--faint)}
+.end i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--faint)}
+.end time{font-family:var(--mono);font-size:12.5px}
+
+/* footer (studio base.css) */
+.sf{border-top:1px solid var(--ln);margin-top:40px;padding:48px 0 28px;font-size:14px;color:var(--mut)}
+.sf-in{max-width:1304px;margin:0 auto;padding:0 32px}
+.sf-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.sf .sf-logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:16px;letter-spacing:-.02em;color:var(--ink)}
+.sf-logo img{width:22px;height:22px;border-radius:6px}
+.sf-brand p{margin:6px 0 0;color:var(--mut)}
+.sf-col{display:flex;flex-direction:column;align-items:flex-start}
+.sf h2{margin:0 0 6px;font-size:14px;font-weight:650;color:var(--ink);line-height:44px}
+.sf h3{margin:10px 0 0;font-size:12px;font-weight:500;color:var(--faint)}
+.sf-col a,.sf-col .sf-txt{display:inline-flex;align-items:center;min-height:40px;color:var(--mut)}
+.sf a:hover{color:var(--ink)}
+.sf-bot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;padding-top:16px;border-top:1px solid var(--ln);color:var(--faint);font-size:13px}
+.sf-soc{display:flex;gap:2px}
+.sf-soc a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--mut)}
+.sf-copy a{display:inline-flex;align-items:center;min-height:44px;color:var(--mut)}
+
+@media (max-width:1080px){
+ .lead-in{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px}
+ .grp{grid-template-columns:240px minmax(0,1fr)}
+ .end{padding-left:240px}
+}
+@media (max-width:899px){
+ html.pg-log{--pad:20px;--top:74px}
+ .top{height:68px}
+ .top-bar{top:8px;grid-template-columns:1fr auto}
+ .top .nav{display:none}
+ .top.is-float .top-bar{top:10px;width:calc(100% - 24px);padding:0 9px 0 16px;background-color:var(--gn-face)}
+ .lead-in{grid-template-columns:1fr;gap:36px;padding-block:56px 36px}
+ .lead-in h1{margin-top:14px}
+ .lead{font-size:16.5px;margin-top:16px}
+ .stats{gap:28px;margin-top:28px}.stats b{font-size:28px}
+ .rss{margin-top:24px}
+ .strip{padding:18px 16px 14px;border-radius:18px}
+ .strip ol{gap:16px;padding:0 8px}
+ .sd-stack{min-height:126px;gap:2.5px}.sd-stack i{height:7.5px;border-radius:2px}
+ .bar .wrap{height:56px;gap:6px}
+ .fc{font-size:14px;padding:0 12px 0 14px}
+ .list{padding-bottom:72px}
+ .lbar{padding:20px 0 4px}.gsel>span{display:none}
+ .grp{display:block;margin-top:12px;border-top:0}
+ .grp-h{position:sticky;top:calc(var(--top) + 57px);z-index:5;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+ .grp-s{position:static;display:flex;align-items:baseline;gap:10px;padding:14px 0 12px}
+ .grp h2{font-size:20px}
+ .grp-m{margin:0;font-size:13px;flex:1}.grp-m b{margin-left:auto}
+ .mix,.mix-t{display:none}
+ .rows{padding:0}
+ .row{margin:0;padding:18px 0;border-radius:0}.row:hover{background:none}
+ .r-t{font-size:17px}.r-w,.r-u{font-size:15px}
+ .r-u{flex-direction:column;gap:6px}
+ .r-tags{margin-left:0;flex-basis:100%}
+ .end{padding:20px 0 0;margin-top:12px}
+ .sf-in{padding:0 20px}
+ .sf-top{grid-template-columns:1fr 1fr;gap:8px 24px}
+ .sf-brand{grid-column:1/-1;margin-bottom:12px}
+ .sf-col:last-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.rows li{animation:none}.top-bar,.fc,.row{transition:none}}
+</style>
+</head>
+<body>
+<header class="top" id="top-h">
+ <div class="top-bar">
+  <a class="logo" href="#" aria-label="테크 레이더"><img src="icon.webp" alt="" width="26" height="26">테크 레이더</a>
+  <nav class="nav" aria-label="메인"><a href="#" aria-current="page">이번 호</a><a href="#">지난 호</a><a href="#">소개</a></nav>
+  <div class="gn-r"><div class="lang" role="group" aria-label="언어"><button type="button" aria-pressed="false">EN</button><button type="button" aria-pressed="true">KO</button></div></div>
+ </div>
+</header>
+<main>
+<section class="wrap lead-in">
+ <div>
+  <p class="eyebrow">RADAR</p>
+  <h1>오늘 써 볼 것</h1>
+  <p class="lead">AI가 만든 화면의 흔한 어색함 목록을 열어 보고, 내 화면 검수 기준에 더해 보세요.</p>
+  <div class="stats">
+   <div><b>20</b><span>수집</span></div>
+   <div><b>4</b><span>써 볼 것</span></div>
+   <div><b>16</b><span>넘긴 것</span></div>
+  </div>
+  <a class="rss" href="/rss.xml"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.6" cy="12.4" r="1.6" fill="currentColor"/><path d="M2.2 7.2a6.6 6.6 0 0 1 6.6 6.6M2.2 2.6A11.2 11.2 0 0 1 13.4 13.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>RSS로 받기</span><code>/rss.xml</code></a>
+ </div>
+ <div class="strip">
+  <p class="strip-h"><span>날짜별 수집</span><span>12월 5일 → 12월 7일</span></p>
+  <ol><li><span class="sd" role="img" aria-label="12월 5일, 수집 34건 중 2건 선택"><span class="sd-n"><b>2</b> / 34</span><span class="sd-stack"><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i></span><span class="sd-d">5</span><span class="sd-m">12월</span></span></li><li><span class="sd" role="img" aria-label="12월 6일, 수집 23건 중 3건 선택"><span class="sd-n"><b>3</b> / 23</span><span class="sd-stack"><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i><i></i></span><span class="sd-d">6</span></span></li><li><span class="sd" role="img" aria-label="12월 7일, 수집 20건 중 4건 선택"><span class="sd-n"><b>4</b> / 20</span><span class="sd-stack"><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i><i></i><i></i></span><span class="sd-d">7</span></span></li></ol>
+  <p class="legend"><span><i></i>고른 것 1칸 = 1건</span><span><i class="is-off"></i>넘긴 것 1칸 = 3건</span></p>
+ </div>
+</section>
+<div id="bar-mark" aria-hidden="true"></div>
+<div class="bar" id="bar"><div class="wrap" role="group" aria-label="주제별 거르기"><button type="button" class="fc" data-filter="all" aria-pressed="true"><span>전체</span><span class="fc-c">9</span></button><button type="button" class="fc" data-filter="agent" aria-pressed="false"><span>에이전트</span><span class="fc-c">7</span></button><button type="button" class="fc" data-filter="tooling" aria-pressed="false"><span>도구</span><span class="fc-c">5</span></button><button type="button" class="fc" data-filter="prompt" aria-pressed="false"><span>프롬프트</span><span class="fc-c">3</span></button><button type="button" class="fc" data-filter="ui-review" aria-pressed="false"><span>화면 검수</span><span class="fc-c">2</span></button><button type="button" class="fc" data-filter="app" aria-pressed="false"><span>앱 만들기</span><span class="fc-c">1</span></button><button type="button" class="fc" data-filter="deploy" aria-pressed="false"><span>배포</span><span class="fc-c">1</span></button><button type="button" class="fc" data-filter="skill-hook" aria-pressed="false"><span>스킬·훅</span><span class="fc-c">1</span></button><button type="button" class="fc" data-filter="design-system" aria-pressed="false"><span>디자인 시스템</span><span class="fc-c">1</span></button></div></div>
+<section class="list"><div class="wrap">
+ <div class="lbar"><p class="result" aria-live="polite"><b id="res">써 볼 것 9건</b></p><div class="gsel"><span>묶음</span><div class="seg" role="group" aria-label="묶음"><button type="button" aria-pressed="true">일</button><button type="button" aria-pressed="false">주</button></div></div></div>
+ <div id="groups"><section class="grp" data-day="2026-12-07"><header class="grp-h"><div class="grp-s"><h2>12월 7일</h2><p class="grp-m"><span>월요일</span><b class="gc">써 볼 것 4</b></p><span class="mix" role="img" aria-label="수집 20건 중 4건"><i style="flex:4"></i><i class="is-off" style="flex:16"></i></span><p class="mix-t">20건 중 4건</p></div></header><ol class="rows"><li style="--i:0" data-tags="ui-review prompt"><article class="row"><h3 class="r-t">LLM 화면의 어색한 패턴과 피하는 법</h3><p class="r-w">LLM으로 만든 화면에서 자주 보이는 문제 패턴과 피하는 방법을 정리한 글이에요. 원문은 GitHub gist예요.</p><p class="r-u"><span class="r-l">어디에 쓰나</span><span>목록을 화면 검수 체크리스트나 에이전트 지침에 옮겨 두고, 만든 화면을 한 번 훑어 보세요.</span></p><p class="r-m"><span><a href="https://news.ycombinator.com/item?id=50783703" class="m-src">Hacker News<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4 3.5h4.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span><span>노력 작음</span><span class="claim" title="원문이 말하는 내용을 옮긴 것이에요. 직접 확인한 결과가 아니에요.">글 주장</span><span class="r-tags">화면 검수 · 프롬프트</span></p></article></li><li style="--i:1" data-tags="tooling ui-review agent"><article class="row"><h3 class="r-t">디자인 쪽 AI 도구 모음에서 하나 골라 써 보기</h3><p class="r-w">깃허브 트렌딩에서 고른 AI 도구 12개를 소개하는 영상이에요. 디자인과 화면에 가까운 것으로 Chrome DevTools MCP, OpenUI, Stitch Skills, diagram-design, awesome-design-md가 나와요.</p><p class="r-u"><span class="r-l">어디에 쓰나</span><span>그중 Chrome DevTools MCP 하나만 에이전트에 연결해, 만든 화면의 콘솔 오류와 레이아웃을 에이전트가 직접 보게 해 보세요.</span></p><p class="r-m"><span><a href="https://www.youtube.com/watch?v=O_mDRjTkVoY" class="m-src">MINDUNG<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4 3.5h4.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span><span>노력 작음</span><span class="claim" title="원문이 말하는 내용을 옮긴 것이에요. 직접 확인한 결과가 아니에요.">글 주장</span><span class="r-tags">도구 · 화면 검수 · 에이전트</span></p></article></li><li style="--i:2" data-tags="app deploy"><article class="row"><h3 class="r-t">구독 서비스 한 개를 배포와 결제까지 따라 만들기</h3><p class="r-w">Claude로 구독료 관리 웹 서비스를 만들고, 서버 배포, 회원 DB, 자동결제, 보안 점검까지 따라 하는 튜토리얼이에요. 요청문 예시 일곱 개가 본문에 있어요.</p><p class="r-u"><span class="r-l">어디에 쓰나</span><span>결제는 빼고 배포와 회원 DB 단계까지만 따라 해서, 작은 서비스가 Vercel에 올라가는 흐름을 한 번 익혀 보세요.</span></p><p class="r-m"><span><a href="https://www.youtube.com/watch?v=U9HcbNs_h6g" class="m-src">혼잡스<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4 3.5h4.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span><span>노력 큼</span><span>키 필요</span><span class="r-tags">앱 만들기 · 배포</span></p></article></li><li style="--i:3" data-tags="agent tooling"><article class="row"><h3 class="r-t">프롬프트 캐싱으로 에이전트 비용 줄이기</h3><p class="r-w">프롬프트 캐싱으로 에이전트 비용을 약 3배 줄였지만 이후 테스트 문제가 생겼다는 후속 글이에요. 제목 기준 소개예요.</p><p class="r-u"><span class="r-l">어디에 쓰나</span><span>반복해서 같은 긴 지침을 보내는 에이전트가 있다면, 캐싱을 켠 뒤 비용과 테스트 결과를 함께 확인해 보세요.</span></p><p class="r-m"><span><a href="https://news.ycombinator.com/item?id=50787527" class="m-src">Hacker News<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4 3.5h4.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span><span>노력 보통</span><span>키 필요</span><span class="claim" title="원문이 말하는 내용을 옮긴 것이에요. 직접 확인한 결과가 아니에요.">글 주장</span><span class="r-tags">에이전트 · 도구</span></p></article></li></ol></section><section class="grp" data-day="2026-12-06"><header class="grp-h"><div class="grp-s"><h2>12월 6일</h2><p class="grp-m"><span>일요일</span><b class="gc">써 볼 것 3</b></p><span class="mix" role="img" aria-label="수집 23건 중 3건"><i style="flex:3"></i><i class="is-off" style="flex:20"></i></span><p class="mix-t">23건 중 3건</p></div></header><ol class="rows"><li style="--i:4" data-tags="agent skill-hook prompt"><article class="row"><h3 class="r-t">합의 5줄로 밤샘 작업 맡기기</h3><p class="r-w">작업 전에 합격 기준, 건드려도 되는 범위, 다른 눈으로 하는 검사를 정해 두고 /goal 과 /overnight 스킬로 밤새 돌리는 방법이에요. 아침에는 5칸 브리핑을 받아요.</p><p class="r-u"><span class="r-l">어디에 쓰나</span><span>화면 검수나 반복 수정처럼 끝 조건이 분명한 일 하나에 합의 5줄을 적어 밤에 돌려 보세요.</span></p><p class="r-m"><span><a href="https://www.youtube.com/watch?v=IzIhztqYAMc" class="m-src">허드의 AI딸깍<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4 3.5h4.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span><span>노력 작음</span><span class="r-tags">에이전트 · 스킬·훅 · 프롬프트</span></p></article></li><li style="--i:5" data-tags="tooling agent"><article class="row"><h3 class="r-t">OpenAI mcpfs, MCP 파일시스템 도구</h3><p class="r-w">MCP로 파일시스템을 다루는 도구 모음으로, GitHub 저장소로 공개돼 있어요. 제목 기준 소개라 동작 방식은 저장소에서 확인해야 해요.</p><p class="r-u"><span class="r-l">어디에 쓰나</span><span>에이전트가 프로젝트 파일을 읽고 쓰는 길을 MCP로 열어 두고, 지금 쓰는 방식과 견주어 보세요.</span></p><p class="r-m"><span><a href="https://news.ycombinator.com/item?id=50773105" class="m-src">Hacker News<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4 3.5h4.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span><span>노력 보통</span><span class="claim" title="원문이 말하는 내용을 옮긴 것이에요. 직접 확인한 결과가 아니에요.">글 주장</span><span class="r-tags">도구 · 에이전트</span></p></article></li><li style="--i:6" data-tags="agent tooling"><article class="row"><h3 class="r-t">Mistral Vibe, 큰 코드베이스용 코딩 에이전트</h3><p class="r-w">큰 코드베이스를 겨냥한 코딩 에이전트라고 소개된 제품이에요. 사용 모델과 요금은 제품 페이지에서 확인해야 해요.</p><p class="r-u"><span class="r-l">어디에 쓰나</span><span>파일이 많은 프로젝트에서 같은 수정 요청을 지금 쓰는 에이전트와 나란히 시켜 보고 결과를 비교해 보세요.</span></p><p class="r-m"><span><a href="https://news.ycombinator.com/item?id=50774578" class="m-src">Hacker News<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4 3.5h4.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span><span>노력 보통</span><span>키 필요</span><span class="claim" title="원문이 말하는 내용을 옮긴 것이에요. 직접 확인한 결과가 아니에요.">글 주장</span><span class="r-tags">에이전트 · 도구</span></p></article></li></ol></section><section class="grp" data-day="2026-12-05"><header class="grp-h"><div class="grp-s"><h2>12월 5일</h2><p class="grp-m"><span>토요일</span><b class="gc">써 볼 것 2</b></p><span class="mix" role="img" aria-label="수집 34건 중 2건"><i style="flex:2"></i><i class="is-off" style="flex:32"></i></span><p class="mix-t">34건 중 2건</p></div></header><ol class="rows"><li style="--i:7" data-tags="design-system prompt agent"><article class="row"><h3 class="r-t">DESIGN.md 모음으로 브랜드 느낌 입히기</h3><p class="r-w">유명 브랜드의 디자인 규칙을 DESIGN.md 파일로 모아 둔 무료 저장소예요. 이 파일을 코딩 에이전트에 넘기면 화면이 해당 브랜드 느낌으로 바뀐다고 해요.</p><p class="r-u"><span class="r-l">어디에 쓰나</span><span>만들던 화면에 마음에 드는 DESIGN.md 하나를 붙여 넣고, 색·글자·간격이 어떻게 달라지는지 비교해 보세요.</span></p><p class="r-m"><span><a href="https://www.youtube.com/watch?v=SxMgBaQqkk0" class="m-src">MINDUNG<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4 3.5h4.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span><span>노력 작음</span><span class="claim" title="원문이 말하는 내용을 옮긴 것이에요. 직접 확인한 결과가 아니에요.">글 주장</span><span class="r-tags">디자인 시스템 · 프롬프트 · 에이전트</span></p></article></li><li style="--i:8" data-tags="tooling agent"><article class="row"><h3 class="r-t">화면 없이 MCP로 3D 부품 만들기</h3><p class="r-w">forma-3d는 Blender 없이 명령어와 MCP로 3D 형상을 만드는 Rust 도구예요. Claude Code나 Codex 같은 에이전트에서 부를 수 있다고 소개돼요.</p><p class="r-u"><span class="r-l">어디에 쓰나</span><span>앱이나 랜딩 페이지에 넣을 간단한 3D 소품을 에이전트에게 말로 시켜 만들어 보세요.</span></p><p class="r-m"><span><a href="https://www.youtube.com/watch?v=5PslvKLAOQg" class="m-src">MINDUNG<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4 3.5h4.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span><span>노력 작음</span><span class="claim" title="원문이 말하는 내용을 옮긴 것이에요. 직접 확인한 결과가 아니에요.">글 주장</span><span class="r-tags">도구 · 에이전트</span></p></article></li></ol></section>
+ <p class="end"><i aria-hidden="true"></i><span>첫 호</span><time datetime="2026-12-05">2026-12-05</time></p></div>
+</div></section>
+</main>
+<footer class="sf"><div class="sf-in">
+ <div class="sf-top">
+  <div class="sf-brand"><a class="sf-logo" href="#"><img src="icon.webp" alt="" width="22" height="22">테크 레이더</a><p>매일 아침, 써 볼 것만 골라요</p></div>
+  <nav class="sf-col" aria-label="레이더"><h2>레이더</h2><a href="#">이번 호</a><a href="#">지난 호</a><a href="#">소개</a><a href="/rss.xml">RSS</a></nav>
+  <nav class="sf-col" aria-label="스튜디오"><h2>스튜디오</h2><a href="#">작업</a><a href="#">로그</a><a href="#">문서</a></nav>
+  <div class="sf-col"><h2>만든 곳</h2><span class="sf-txt">BrainChild</span><h3>연락</h3><a href="mailto:hello@brainchild.works">hello@brainchild.works</a><h3>다른 곳</h3><a href="#">앱</a></div>
+ </div>
+ <div class="sf-bot"><span class="sf-copy">© 2026 BrainChild · <a href="https://brainchild.works">Brainchild Works ↗</a></span>
+ <span class="sf-soc"><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="#" aria-label="Threads"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 11.2c-.4-2.6-2.1-3.9-4.4-3.9-2.6 0-4.3 1.9-4.3 4.7 0 3 1.9 4.9 4.6 4.9 2.4 0 4-1.4 4-3.4 0-1.9-1.6-3-3.7-3-1.9 0-3 .9-3 2.1 0 1.1.9 1.8 2.1 1.8 1.7 0 2.8-1.5 2.7-4.4"/><path d="M19.5 8.5C18.3 5 15.6 3 12 3 6.8 3 3.5 6.8 3.5 12S6.8 21 12 21c3.6 0 6.3-1.8 7.4-5"/></svg></a></span></div>
+</div></footer>
+<script>
+const top_=document.getElementById('top-h');
+const onS=()=>top_.classList.toggle('is-float',scrollY>16);addEventListener('scroll',onS,{passive:true});onS();
+const bar=document.getElementById('bar'),mk=document.getElementById('bar-mark');
+new IntersectionObserver(e=>bar.classList.toggle('is-stuck',!e[0].isIntersecting),{rootMargin:'-79px 0px 0px 0px'}).observe(mk);
+const chips=[...document.querySelectorAll('.fc')];
+chips.forEach(c=>c.addEventListener('click',()=>{
+ chips.forEach(x=>x.setAttribute('aria-pressed',x===c));
+ const f=c.dataset.filter;let tot=0;
+ document.querySelectorAll('.grp').forEach(g=>{let k=0;
+  g.querySelectorAll('.rows li').forEach(li=>{const on=f==='all'||li.dataset.tags.split(' ').includes(f);li.hidden=!on;if(on)k++});
+  g.hidden=!k;g.querySelector('.gc').textContent='써 볼 것 '+k;tot+=k});
+ document.getElementById('res').textContent=(f==='all'?'':c.firstElementChild.textContent+' ')+'써 볼 것 '+tot+'건';
+}));
+</script>
+</body></html>
