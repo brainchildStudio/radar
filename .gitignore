@@ -27,3 +27,7 @@ dist-ssr
 .omc/
 .DS_Store
 .vercel
+
+# 빌드 때 만드는 RSS (scripts/rss.mjs)
+public/rss.xml
+public/rss.en.xml
