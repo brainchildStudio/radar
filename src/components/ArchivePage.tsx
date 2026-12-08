@@ -17,7 +17,7 @@ function Row({ issue }: { issue: Issue }) {
   const { t, lang, href } = useLang()
   const picked = issue.picks.length
   const titles = issue.picks.slice(0, 2).map((p) => t(p.title))
-  const stats = lang === 'ko' ? `수집 ${issue.stats.total}건 중 ${picked}건 고름` : `${picked} of ${issue.stats.total} picked`
+  const stats = lang === 'ko' ? `수집 ${issue.stats.total}건 중 ${picked}건을 골랐어요` : `${picked} of ${issue.stats.total} picked`
   return (
     <li>
       <Link className="ar-row" to={href(`/d/${issue.date}`)} aria-label={`${monthDay(issue.date, lang)} ${weekday(issue.date, lang)}, ${t(ARCHIVE.open)}, ${stats}`}>

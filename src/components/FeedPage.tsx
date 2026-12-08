@@ -33,7 +33,7 @@ function Strip({ days }: { days: Issue[] }) {
           const skipped = skippedOf(d)
           const off = Math.ceil(skipped / 3)
           const newMonth = i === 0 || d.date.slice(5, 7) !== days[i - 1].date.slice(5, 7)
-          const label = `${monthDay(d.date, lang)}, ${lang === 'ko' ? `수집 ${d.stats.total}건 중 ${picked}건 선택` : `${picked} of ${d.stats.total} picked`}`
+          const label = `${monthDay(d.date, lang)}, ${lang === 'ko' ? `수집 ${d.stats.total}건 중 ${picked}건을 골랐어요` : `${picked} of ${d.stats.total} picked`}`
           return (
             <li key={d.date}>
               <span className="sd" role="img" aria-label={label}>

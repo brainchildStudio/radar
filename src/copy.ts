@@ -186,7 +186,7 @@ export const ABOUT = {
   } as L,
   copy: { ko: '주소 복사', en: 'Copy address' } as L,
   copied: { ko: '복사됨', en: 'Copied' } as L,
-  selected: { ko: '주소 선택됨, 직접 복사해 주세요', en: 'Address selected, please copy it yourself' } as L,
+  selected: { ko: '주소를 선택했어요. 직접 복사해 주세요', en: 'Address selected, please copy it yourself' } as L,
   open: { ko: '열기', en: 'Open' } as L,
   feedKo: { ko: '한국어 피드', en: 'Korean feed' } as L,
   feedEn: { ko: '영어 피드', en: 'English feed' } as L,
