@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-09T09:00:00+09:00",
+  "headline": {
+    "ko": "새 모델에 맞지 않는 에이전트 설정을 하나씩 빼 보며 점검해 보세요.",
+    "en": "Audit your agent setup by removing pieces that newer models no longer need."
+  },
+  "stats": { "total": 28, "youtube": 13, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-09-1",
+      "title": { "ko": "Claude Code 하네스 감사", "en": "Claude Code harness audit" },
+      "what": {
+        "ko": "Claude Code 설정(지침, 스킬, 훅) 중 지금 모델에 더는 필요 없거나 오히려 방해가 되는 부분을 찾아 주는 감사 기능이라고 해요. 영상은 설정 요소를 하나씩 빼 보며 차이를 확인하는 방법도 함께 보여 줘요.",
+        "en": "The video presents an audit feature in Claude Code that flags parts of your setup (instructions, skills, hooks) that the current model no longer needs or that make it worse. It also shows how to remove pieces one at a time and compare results."
+      },
+      "use": {
+        "ko": "오래 쌓인 CLAUDE.md 와 스킬을 정리할 때, 항목을 하나씩 끄고 같은 작업을 돌려 결과가 나빠지지 않는 것부터 지워 보세요.",
+        "en": "When cleaning up an old CLAUDE.md and skill set, turn items off one by one, rerun the same task, and delete whatever makes no difference."
+      },
+      "tags": ["skill-hook", "agent", "prompt"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "Claude Has Outgrown Your Claude Code Setup (Fix This Now)",
+        "url": "https://www.youtube.com/watch?v=-K91f75tYjU",
+        "channel": "Cole Medin",
+        "kind": "youtube",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-09-2",
+      "title": { "ko": "최신 모델에 맞춘 지침 다이어트", "en": "Leaner instructions for newer models" },
+      "what": {
+        "ko": "예전 모델용 금지 규칙과 긴 지침이 최신 모델을 느리게 만들 수 있다며 다섯 가지 습관을 정리한 영상이에요. 상위 원칙만 남기기, 도구 설명은 한 곳에 모으기, 스킬은 필요할 때만 불러오기, 말 대신 화면으로 보여 주기, 압축 대신 인수인계 노트 남기기예요.",
+        "en": "A video arguing that rules and long instructions written for older models can slow down newer ones. It lists five habits: keep high-level principles, describe tools in one place, load skills only when needed, show screens instead of describing them, and write handoff notes instead of compacting."
+      },
+      "use": {
+        "ko": "화면 작업을 맡길 때 긴 설명 대신 스크린샷을 붙이고, 세션이 길어지면 요약 압축 대신 다음 세션용 인수인계 노트를 쓰게 해 보세요.",
+        "en": "For UI tasks, attach a screenshot instead of a long description, and when a session runs long, have the agent write a handoff note for the next session instead of compacting."
+      },
+      "tags": ["prompt", "skill-hook", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "딥마인드 엔지니어가 제미나이 4 네온 쓰며 버린 습관 5가지 | 클로드코드·코덱스도 똑같습니다",
+        "url": "https://www.youtube.com/watch?v=PSxNk7_A1uk",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-09-3",
+      "title": { "ko": "에이전트가 남기지 않는 작업 기록", "en": "Agents that log nothing" },
+      "what": {
+        "ko": "코딩 에이전트에게 작업 중 생긴 문제를 기록하라고 했더니 아무것도 남기지 않았다는 경험에서 출발해, 하네스 설계 패턴 아홉 가지를 정리한 글이에요.",
+        "en": "A post that starts from a simple finding: coding agents asked to log problems during work logged nothing. It then lays out nine patterns for designing an agent harness."
+      },
+      "use": {
+        "ko": "에이전트에게 「문제가 있으면 적어 둬」라고 부탁하는 대신, 훅이나 체크 단계로 기록을 강제할 곳이 어디인지 찾아볼 때 읽어 보세요.",
+        "en": "Read it when deciding where to enforce logging with a hook or a check step instead of just asking the agent to note problems."
+      },
+      "tags": ["skill-hook", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "Asked coding agents to record the problems while working, they recorded nothing",
+        "url": "https://news.ycombinator.com/item?id=50805448",
+        "channel": "Hacker News",
+        "kind": "hackernews",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-09-4",
+      "title": { "ko": "여러 모델로 구현과 검수 나누기", "en": "Split building and review across models" },
+      "what": {
+        "ko": "Claude, Codex, Gemini 를 T3 Code 한 화면에 묶고, 한 에이전트가 다른 모델에게 구현, 검수, 병렬 작업, 리서치를 나눠 맡기는 다섯 가지 방식을 보여 주는 영상이에요. 토큰이 더 든다는 단점도 함께 말해요.",
+        "en": "A video showing five ways to run Claude, Codex, and Gemini side by side in T3 Code, with one agent handing implementation, review, parallel work, or research to another model. It also notes the extra token cost."
+      },
+      "use": {
+        "ko": "한 모델이 만든 화면을 다른 모델이 검수하게 해서, 같은 모델이 자기 결과를 통과시키는 일을 줄이는 데 써 보세요.",
+        "en": "Have one model review screens another model built, so the same model is not approving its own work."
+      },
+      "tags": ["agent", "ui-review", "tooling"],
+      "effort": "large",
+      "needsKey": true,
+      "claim": true,
+      "source": {
+        "title": "클로드·코덱스·제미나이 한 팀으로 굴리는 법 (feat. T3 Code)",
+        "url": "https://www.youtube.com/watch?v=DIOWx683NdU",
+        "channel": "허드의 AI딸깍",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-09-5",
+      "title": { "ko": "Claude Code 와 같이 쓰는 이슈 보드", "en": "An issue board shared with Claude Code" },
+      "what": {
+        "ko": "Claude Code 와 사람이 함께 쓰도록 만든 가벼운 이슈 관리 도구 Frostbyte 를 소개하는 Show HN 글이에요. 가격과 로그인 조건은 아직 확인하지 못했어요.",
+        "en": "A Show HN post for Frostbyte, a lightweight issue tracker meant to be shared by you and Claude Code. Pricing and sign-in requirements are not confirmed yet."
+      },
+      "use": {
+        "ko": "작은 앱의 할 일을 에이전트가 직접 읽고 닫게 하고 싶을 때, 기존 이슈 도구 대신 써 볼 후보로 살펴보세요.",
+        "en": "Look at it if you want an agent to read and close tasks for a small app without a heavier issue tracker."
+      },
+      "tags": ["tooling", "agent"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
+        "url": "https://news.ycombinator.com/item?id=50802246",
+        "channel": "Hacker News",
+        "kind": "hackernews",
+        "lang": "en"
+      }
+    }
+  ],
+  "skipped": 23,
+  "pickIndexes": [7, 6, 24, 3, 23]
+}
