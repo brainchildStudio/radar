@@ -1,0 +1,9 @@
+{
+  "name": "radar-engine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "collect": "node collect.mjs",
+    "summarize": "node summarize.mjs"
+  }
+}

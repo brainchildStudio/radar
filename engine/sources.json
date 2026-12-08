@@ -1,0 +1,128 @@
+{
+  "youtube": {
+    "maxAgeDays": 3,
+    "channels": [
+      {
+        "name": "보스턴빌더",
+        "id": "UCnmnp7BCIv0EZfaduIS4qIg",
+        "lang": "ko"
+      },
+      {
+        "name": "오빠두엑셀",
+        "id": "UCZ6UHYBQFBe14WUgxlgmYfg",
+        "lang": "ko"
+      },
+      {
+        "name": "공여사들",
+        "id": "UCvDiU_-zeBNmRvY_fzMI_Ww",
+        "lang": "ko"
+      },
+      {
+        "name": "김경원의 AI",
+        "id": "UCb4apbQlBx2JqBok24jULrg",
+        "lang": "ko"
+      },
+      {
+        "name": "허드의 AI딸깍",
+        "id": "UCwn7npTiKRk-KOOIDtHqWXw",
+        "lang": "ko"
+      },
+      {
+        "name": "혼잡스",
+        "id": "UCidyOPC0asenYpq_Mgbfa0w",
+        "lang": "ko"
+      },
+      {
+        "name": "쌩초 컴퓨터실",
+        "id": "UCIE7j27J9OUnFDdId3Sh11Q",
+        "lang": "ko"
+      },
+      {
+        "name": "MINDUNG",
+        "id": "UCOzOcpGK6w8RM4bGnEI2e5g",
+        "lang": "ko"
+      },
+      {
+        "name": "Anthropic",
+        "id": "UCrDwWp7EBBv4NwvScIpBDOA",
+        "lang": "en"
+      },
+      {
+        "name": "IndyDevDan",
+        "id": "UC_x36zCEGilGpB1m-V4gmjg",
+        "lang": "en"
+      },
+      {
+        "name": "Cole Medin",
+        "id": "UCMwVTLZIRRUyyVrkjDpn4pA",
+        "lang": "en"
+      },
+      {
+        "name": "Riley Brown",
+        "id": "UCMcoud_ZW7cfxeIugBflSBw",
+        "lang": "en"
+      },
+      {
+        "name": "Greg Isenberg",
+        "id": "UCPjNBjflYl0-HQtUvOx0Ibw",
+        "lang": "en"
+      },
+      {
+        "name": "Fireship",
+        "id": "UCsBjURrPoezykLs9EqgamOA",
+        "lang": "en"
+      },
+      {
+        "name": "Theo - t3.gg",
+        "id": "UCbRP3c757lWg9M-U7TyEkXA",
+        "lang": "en"
+      },
+      {
+        "name": "AI Explained",
+        "id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+        "lang": "en"
+      },
+      {
+        "name": "Matthew Berman",
+        "id": "UCawZsQWqfGSbCI5yjkdVkTA",
+        "lang": "en"
+      }
+    ]
+  },
+  "reddit": {
+    "limit": 15,
+    "subs": [
+      "ClaudeAI",
+      "ClaudeCode",
+      "LocalLLaMA",
+      "iOSProgramming"
+    ]
+  },
+  "hackernews": {
+    "hours": 24,
+    "minPoints": 5,
+    "maxItems": 15,
+    "queries": [
+      "Claude",
+      "Anthropic",
+      "LLM",
+      "AI agent",
+      "MCP",
+      "Codex"
+    ]
+  },
+  "transcript": {
+    "langs": [
+      "ko",
+      "en"
+    ],
+    "maxChars": 12000,
+    "delayMs": 8000
+  },
+  "delayMs": 2500,
+  "summarize": {
+    "model": "haiku",
+    "batchSize": 8,
+    "maxChars": 12000
+  }
+}
