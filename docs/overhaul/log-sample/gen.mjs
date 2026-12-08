@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const dir='/Users/jiyu/Works_jiyu/sites/radar/content/';
+const dir=new URL('../../../content/', import.meta.url).pathname;
 const days=['2026-12-07','2026-12-06','2026-12-05'].map(d=>({d,...JSON.parse(fs.readFileSync(dir+d+'.json','utf8'))}));
 const TAG={'ui-review':'화면 검수','prompt':'프롬프트','tooling':'도구','agent':'에이전트','deploy':'배포','app':'앱 만들기','design-system':'디자인 시스템','skill-hook':'스킬·훅'};
 const EFF={small:'작음',medium:'보통',large:'큼'};
@@ -97,4 +97,4 @@ chips.forEach(c=>c.addEventListener('click',()=>{
 }));
 </script>
 </body></html>`;
-fs.writeFileSync('/private/tmp/claude-501/s/351799116679/scratchpad/radar-log-sample/index.html',html);
+fs.writeFileSync(new URL('./index.html', import.meta.url).pathname,html);
