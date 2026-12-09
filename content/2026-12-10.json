@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-10T08:10:00+09:00",
+  "headline": {
+    "ko": "Claude Code 공식 모범 사례의 「이제 안 해도 되는 것」 표와 내 CLAUDE.md 를 나란히 놓고 비교해 보세요.",
+    "en": "Put your CLAUDE.md next to the new \"things you no longer need to do\" table in the Claude Code best practices."
+  },
+  "stats": { "total": 31, "youtube": 16, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-10-1",
+      "title": { "ko": "Claude Code 모범 사례의 「안 해도 되는 것」 표", "en": "\"No longer needed\" table in Claude Code best practices" },
+      "what": {
+        "ko": "Claude Code 공식 모범 사례 문서에 새로 생긴 표를 소개하는 영상이에요. IMPORTANT 같은 강조 표현, 끝까지 하라는 재촉, think hard 같은 습관은 줄이고 CLAUDE.md 에 구조를 적으라는 내용이라고 해요.",
+        "en": "A video walking through a new table in the official Claude Code best practices doc. It says habits like shouting IMPORTANT, nagging the agent to finish, or writing think hard can go, and that structure in CLAUDE.md works better."
+      },
+      "use": {
+        "ko": "CLAUDE.md 와 스킬에서 대문자 강조와 재촉 문구를 찾아 지우고, 같은 작업을 다시 돌려 결과가 그대로인지 확인해 보세요.",
+        "en": "Search your CLAUDE.md and skills for all-caps emphasis and pushy phrasing, remove it, and rerun a task to check nothing got worse."
+      },
+      "tags": ["prompt", "skill-hook", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "완전히 달라진 클로드 코드, 이제 이렇게 쓰지 마세요 | 11월 공식문서와 직접 써본 최신 노하우",
+        "url": "https://www.youtube.com/watch?v=fImF-NlnGt4",
+        "channel": "혼잡스",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-10-2",
+      "title": { "ko": "애플 디자인 가이드 스킬", "en": "Apple design guide skill" },
+      "what": {
+        "ko": "애플 디자인 가이드 123쪽을 Claude Code 스킬 하나로 묶은 공개 저장소(apple-design-skill)를 소개하는 짧은 영상이에요. 효과를 비교한 자료는 없어요.",
+        "en": "A short video about a public repo (apple-design-skill) that packs 123 pages of Apple's design guidance into one Claude Code skill. It shows no before-and-after comparison."
+      },
+      "use": {
+        "ko": "iOS 느낌의 화면을 만들 때 스킬을 켠 결과와 끈 결과를 같은 프롬프트로 뽑아 간격·글자 크기·탭 영역을 비교해 보세요.",
+        "en": "When building an iOS-style screen, generate it with and without the skill from the same prompt and compare spacing, type sizes, and tap targets."
+      },
+      "tags": ["skill-hook", "design-system", "ui-review"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "애플 디자인 가이드 123쪽을 통째로 넣은 미친 스킬 #shorts  #ai #claudecode #클로드코드 #ai코딩",
+        "url": "https://www.youtube.com/watch?v=ITUaEBrtWpU",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-10-3",
+      "title": { "ko": "리퀴드 글래스 웹 UI 저장소", "en": "Liquid glass web UI repo" },
+      "what": {
+        "ko": "애플 리퀴드 글래스 같은 유리 질감 UI를 웹에 넣는 오픈소스 저장소와 데모 사이트를 소개하는 짧은 영상이에요. 라이선스는 영상에 나오지 않아요.",
+        "en": "A short video showing an open-source repo and demo site for adding Apple-style liquid glass effects to web UI. The license isn't mentioned."
+      },
+      "use": {
+        "ko": "데모를 먼저 열어 보고, 카드나 하단 바 하나에만 적용해 글자 대비와 스크롤 성능을 확인해 보세요.",
+        "en": "Open the demo first, then try it on one card or bottom bar and check text contrast and scroll performance."
+      },
+      "tags": ["design-system", "app"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "누구보다 고급진 UI, 애플 유리 디자인을 내 사이트에 그대로 #shorts  #ai #claudecode #클로드코드 #ai코딩",
+        "url": "https://www.youtube.com/watch?v=AD2V1PaMjiw",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    }
+  ],
+  "skipped": 28,
+  "pickIndexes": [2, 3, 6]
+}
