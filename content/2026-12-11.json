@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T08:09:57+09:00",
+  "headline": {
+    "ko": "코딩 에이전트가 볼 수 있는 곳에 가짜 키를 하나 두고, 건드리면 훅이 막는지 시험해 보세요.",
+    "en": "Leave a fake key where your coding agent can see it, and check that a hook stops it the moment it's touched."
+  },
+  "stats": { "total": 28, "youtube": 13, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-11-1",
+      "title": { "ko": "코딩 에이전트용 허니토큰 함정", "en": "Honeytoken traps for coding agents" },
+      "what": {
+        "ko": "쓰이지 않는 가짜 키(허니토큰)를 프로젝트에 심어 두고, 에이전트가 그 값을 읽거나 쓰려는 순간 도구 실행 전 훅이 알아채게 하는 방법이에요. Anthropic 의 허니토큰 연구를 바탕으로 했다고 해요.",
+        "en": "Plant an unused fake key (a honeytoken) in your project and let a pre-tool-use hook flag the agent as soon as it tries to read or use it. The video says it builds on Anthropic's honeytoken research."
+      },
+      "use": {
+        "ko": ".env 예시 파일에 가짜 키를 넣고, 그 문자열이 명령에 나오면 막는 훅을 붙인 뒤 에이전트에게 일부러 키를 찾게 해서 걸리는지 확인해 보세요.",
+        "en": "Put a fake key in a sample .env file, add a hook that blocks any command containing it, then ask the agent to go looking for keys and see if the hook fires."
+      },
+      "tags": ["skill-hook", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "Anthropic Just Shared a Genius Defense Against Rogue Agents (Set This Up Now)",
+        "url": "https://www.youtube.com/watch?v=pswPMk4qqr4",
+        "channel": "Cole Medin",
+        "kind": "youtube",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-11-2",
+      "title": { "ko": "Codex Capture 플러그인", "en": "Codex Capture plugin" },
+      "what": {
+        "ko": "Codex 가 앱을 직접 띄워 시연 영상과 스크린샷을 찍고, 강조·자막·개인정보 가리기를 더해 PR 에 붙여 준다는 플러그인이에요. @Capture 명령으로 부른다고 해요.",
+        "en": "A plugin that has Codex launch the app it's working on, record a demo and screenshots, add highlights, captions and redaction, and attach them to the PR. You call it with @Capture."
+      },
+      "use": {
+        "ko": "화면을 고친 PR 하나에 돌려서, 리뷰어가 코드 대신 영상만 보고 바뀐 화면을 확인할 수 있는지 살펴보세요.",
+        "en": "Run it on a PR that changes a screen and see whether a reviewer can check the change from the clip alone."
+      },
+      "tags": ["ui-review", "agent", "tooling"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "OpenAI가 또 일을 줄여줬습니다 | 3분 소식",
+        "url": "https://www.youtube.com/watch?v=Omr1aWXeaeI",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-11-3",
+      "title": { "ko": "T3 Code 로 에이전트 셋을 한 앱에서", "en": "Three agents in one app with T3 Code" },
+      "what": {
+        "ko": "T3 Code 라는 앱 하나에 Claude Code, Codex, Gemini 를 연결해 쓰는 영상이에요. 에이전트끼리 작업을 넘기고, 사용량을 보고, 휴대폰에서 세션을 이어받을 수 있다고 해요.",
+        "en": "A walkthrough of hooking Claude Code, Codex and Gemini into one app, T3 Code. It shows handing work between agents, tracking usage, and picking up a session on your phone."
+      },
+      "use": {
+        "ko": "이미 쓰는 구독 두 개를 연결해 같은 화면 작업을 한 에이전트가 만들고 다른 에이전트가 검토하게 넘겨 보세요.",
+        "en": "Connect two subscriptions you already pay for, have one agent build a screen and hand it to the other for review."
+      },
+      "tags": ["agent", "tooling"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "How I Run 3 AI Agents in One App (T3 Code Guide)",
+        "url": "https://www.youtube.com/watch?v=-5qp6Z8sEGM",
+        "channel": "Riley Brown",
+        "kind": "youtube",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-11-4",
+      "title": { "ko": "Claude 로 만드는 주문·재고 대시보드", "en": "An orders and stock dashboard built with Claude" },
+      "what": {
+        "ko": "작은 쇼핑몰의 주문 수집, 재고, 매출 정리를 Claude 에게 맡기고 Vercel 과 Supabase 로 대시보드를 올리는 과정을 보여 주는 영상이에요. 권한 분리와 1시간 주기 자동화도 다뤄요.",
+        "en": "A video showing Claude taking over order collection, stock and sales tracking for a small online shop, with a dashboard on Vercel and Supabase. It also covers splitting permissions and an hourly automation."
+      },
+      "use": {
+        "ko": "엑셀로 관리하던 작은 표 하나를 골라 Supabase 테이블과 Vercel 대시보드로 옮기는 연습에 써 보세요.",
+        "en": "Pick one small spreadsheet you maintain by hand and practice moving it to a Supabase table with a Vercel dashboard."
+      },
+      "tags": ["deploy", "app", "agent"],
+      "effort": "large",
+      "needsKey": true,
+      "claim": true,
+      "source": {
+        "title": "1인 사업자라면 무조건 봐야 할 AI 활용법 | 주문·재고·송장 클로드에게 맡기기",
+        "url": "https://www.youtube.com/watch?v=Xd-9I-kjc5U",
+        "channel": "김경원의 AI",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    }
+  ],
+  "skipped": 24,
+  "pickIndexes": [6, 5, 7, 2]
+}
