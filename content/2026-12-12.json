@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T08:10:00+09:00",
+  "headline": {
+    "ko": "Claude Code 에 메모리·스킬·루틴을 묶은 세컨드 브레인 예제 저장소를 먼저 받아 보세요.",
+    "en": "Start with the second brain example repo that ties memory, skills, and routines together in Claude Code."
+  },
+  "stats": { "total": 30, "youtube": 15, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-12-1",
+      "title": { "ko": "Claude Code 세컨드 브레인 예제", "en": "Claude Code second brain example" },
+      "what": {
+        "ko": "Claude Code 위에 메모리, 외부 연결, 스킬, 정기 루틴을 얹은 개인 지식 시스템 구성을 보여 주는 영상이에요. 스킬과 데모를 담은 공개 저장소와, 메모리 구조의 바탕이 된 LLM wiki gist 링크가 함께 있어요.",
+        "en": "A tour of a personal knowledge system built on Claude Code, with memory, connections, skills, and scheduled routines. It links a public repo with the skill and a demo, plus the LLM wiki gist the memory layout is based on."
+      },
+      "use": {
+        "ko": "작업 메모와 결정 기록이 세션마다 흩어질 때, 저장소를 Claude Code 에 넘겨 작업 폴더용 메모리 구조를 만들어 보는 데 써요.",
+        "en": "If your notes and decisions get lost between sessions, hand the repo to Claude Code and have it set up a memory layout for your project folder."
+      },
+      "tags": ["skill-hook", "agent", "prompt"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "My Claude Code Second Brain Saves Me 25+ Hours a Week (Steal It)",
+        "url": "https://www.youtube.com/watch?v=TNUPV_hMCo0",
+        "channel": "Cole Medin",
+        "kind": "youtube",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-12-2",
+      "title": { "ko": "코드로 그리는 픽셀 아트 저장소", "en": "Pixel art drawn with code" },
+      "what": {
+        "ko": "이미지 파일 없이 코드만으로 픽셀 아트를 만든다는 쇼츠예요. 소개된 공개 저장소(pixelcore)가 유일한 근거라 방법은 저장소에서 확인해야 해요.",
+        "en": "A short claiming you can make pixel art from code alone, no image files. The linked open repo (pixelcore) is the only detail, so check the repo for how it works."
+      },
+      "use": {
+        "ko": "작은 웹 게임이나 앱의 아이콘·캐릭터를 에이전트에게 코드로 그리게 해 볼 때 출발점으로 써요.",
+        "en": "Use it as a starting point when you want an agent to draw icons or sprites for a small web game or app in code."
+      },
+      "tags": ["app", "tooling"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "코드만으로 만드는 미친 퀄리티 픽셀 아트 #shorts  #ai #claudecode #클로드코드 #게임개발",
+        "url": "https://www.youtube.com/watch?v=TmJQ3P2wFy8",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-12-3",
+      "title": { "ko": "실행 기록에서 배우는 로컬 에이전트 메모리", "en": "Local agent memory that learns from runs" },
+      "what": {
+        "ko": "에이전트가 실제로 움직인 기록(궤적)에서 배워 기억을 쌓는다는 로컬 메모리 도구예요. Rust 로 만들었고 GitHub 에 공개돼 있어요.",
+        "en": "A local memory tool, written in Rust, that says it learns from an agent's past runs. The code is on GitHub."
+      },
+      "use": {
+        "ko": "에이전트가 같은 실수를 반복할 때, 지난 작업 기록을 다음 세션에 넘기는 방식을 비교해 보는 데 써요.",
+        "en": "When your agent keeps repeating the same mistakes, try it to compare ways of carrying past runs into the next session."
+      },
+      "tags": ["agent", "tooling"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "Show HN: Local agent memory that learns from agent trajectories, in Rust",
+        "url": "https://news.ycombinator.com/item?id=50856791",
+        "channel": "Hacker News",
+        "kind": "hackernews",
+        "lang": "en"
+      }
+    }
+  ],
+  "skipped": 27,
+  "pickIndexes": [9, 5, 27]
+}
