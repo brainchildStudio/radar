@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "date": "2026-12-13",
+  "generatedAt": "2026-12-13T08:16:55+09:00",
+  "headline": {
+    "ko": "새로 나온 GPT-6.3 Astra 의 Persistent 모드에 긴 화면 작업을 하나 맡겨 보세요.",
+    "en": "Hand one long UI task to the new GPT-6.3 Astra in Persistent mode."
+  },
+  "stats": { "total": 27, "youtube": 12, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-13-1",
+      "title": { "ko": "GPT-6.3 Astra 와 Persistent 모드", "en": "GPT-6.3 Astra and Persistent mode" },
+      "what": {
+        "ko": "OpenAI 가 12월 11일 공개한 모델이에요. 영상과 소리를 입력으로 받고, Persistent 모드로 긴 작업을 혼자 이어 갈 수 있다고 소개돼요.",
+        "en": "A model OpenAI released on December 11. It takes video and audio as input, and Persistent mode is pitched for long, unattended tasks."
+      },
+      "use": {
+        "ko": "Codex 에서 화면 여러 장을 고치는 작업을 Persistent 모드로 맡기고, 끝난 결과를 평소 쓰던 모델과 나란히 비교해 보세요.",
+        "en": "In Codex, give it a multi-screen UI fix in Persistent mode, then compare the result side by side with your usual model."
+      },
+      "tags": ["model", "agent"],
+      "effort": "large",
+      "needsKey": true,
+      "claim": false,
+      "source": {
+        "title": "GPT-6.3 Astra, 모션은 진짜 역대급인데? | 신기능 · 성능·가격·Persistent 모드 총정리",
+        "url": "https://www.youtube.com/watch?v=5wns6s09ysI",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-13-2",
+      "title": { "ko": "No Slop UI", "en": "No Slop UI" },
+      "what": {
+        "ko": "Hacker News 에 올라온 Show HN 사이트예요. 제목과 주소만 확인했고, AI 가 만든 화면에 흔한 뻔한 티를 다루는 것으로 보여요.",
+        "en": "A Show HN site. Only the title and link were checked; it appears to be about the generic look common in AI-made interfaces."
+      },
+      "use": {
+        "ko": "에이전트가 만든 화면을 검수할 때 사이트 내용을 체크리스트처럼 옆에 두고 대조해 보세요.",
+        "en": "Keep it open as a checklist when you review screens an agent built for you."
+      },
+      "tags": ["ui-review", "design-system"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "Show HN: No Slop UI",
+        "url": "https://news.ycombinator.com/item?id=50865101",
+        "channel": "Hacker News",
+        "kind": "hackernews",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-13-3",
+      "title": { "ko": "agent-sprite-forge", "en": "agent-sprite-forge" },
+      "what": {
+        "ko": "\"칼 든 기사\" 같은 한 줄 설명으로 움직이는 게임 캐릭터 스프라이트를 만든다는 GitHub 저장소예요. 실행 조건은 영상에 나오지 않아요.",
+        "en": "A GitHub repo said to turn a one-line description like \"knight with a sword\" into an animated game sprite. The video does not cover setup."
+      },
+      "use": {
+        "ko": "작은 웹 게임을 만들 때 코딩 에이전트에 저장소를 붙여 캐릭터 시안을 먼저 뽑아 보세요.",
+        "en": "When building a small web game, point your coding agent at the repo and generate rough character sprites first."
+      },
+      "tags": ["app", "tooling"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "\"칼 든 기사\" 한 줄 쳤더니 게임 캐릭터가 움직인다 #shorts  #ai #claudecode #클로드코드 #게임개발",
+        "url": "https://www.youtube.com/watch?v=1HmyrKiGL5o",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-13-4",
+      "title": { "ko": "pixelfx 게임 이펙트 모음", "en": "pixelfx game effects" },
+      "what": {
+        "ko": "게임 이펙트 244개를 무료로 공개했다는 GitHub 저장소예요. 라이선스는 영상에서 확인되지 않았어요.",
+        "en": "A GitHub repo said to offer 244 free game effects. The video does not confirm the license."
+      },
+      "use": {
+        "ko": "라이선스를 먼저 확인하고, 작은 게임이나 인터랙션 화면에 타격·폭발 효과를 넣을 때 가져다 써 보세요.",
+        "en": "Check the license first, then use it for hit and burst effects in a small game or interactive screen."
+      },
+      "tags": ["app", "tooling"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "게임 이펙트 244개 전부 무료로 뿌리는 감사한 오픈소스 알려줌 #shorts  #ai #claudecode #클로드코드 #게임개발",
+        "url": "https://www.youtube.com/watch?v=6W_qpgNZ0lE",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    }
+  ],
+  "skipped": 23,
+  "pickIndexes": [4, 13, 6, 5]
+}
