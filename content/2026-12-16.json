@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-16T08:07:26+09:00",
+  "headline": {
+    "ko": "오늘은 Claude 로 휴대폰 위젯을 하나 만들어 보세요.",
+    "en": "Today, try building a phone widget with Claude."
+  },
+  "stats": { "total": 43, "youtube": 28, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-16-1",
+      "title": { "ko": "Claude 로 휴대폰 위젯 만들기", "en": "Phone widgets made with Claude" },
+      "what": {
+        "ko": "Claude 로 휴대폰 홈 화면 위젯을 직접 만드는 방법을 다룬 공식 안내 글이에요. 지원 기기와 세부 절차는 원문에서 확인해야 해요.",
+        "en": "An official guide on building your own home screen widgets with Claude. Check the article for supported devices and the exact steps."
+      },
+      "use": {
+        "ko": "매일 보는 숫자나 할 일을 위젯 하나로 띄워 보면서 작은 화면 설계를 연습할 때 써요.",
+        "en": "Use it to practice small-screen layout by putting a number or task list you check daily into one widget."
+      },
+      "tags": ["app", "prompt"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": false,
+      "source": {
+        "title": "Make your own phone widgets with Claude",
+        "url": "https://news.ycombinator.com/item?id=50900415",
+        "channel": "Hacker News",
+        "kind": "hackernews",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-16-2",
+      "title": { "ko": "MD 파일 두 장으로 HTML 모션그래픽", "en": "HTML motion graphics from two MD files" },
+      "what": {
+        "ko": "애프터 이펙트 없이 Claude 에 규칙 MD 파일 두 장과 카메라·모션 용어 HTML 예시를 주고 모션그래픽을 만드는 방법이에요. 파일은 무료로 받을 수 있어요.",
+        "en": "A way to make motion graphics without After Effects by giving Claude two rule files in Markdown plus HTML examples of camera and motion terms. The files are a free download."
+      },
+      "use": {
+        "ko": "랜딩 페이지나 소개 영상에 넣을 짧은 애니메이션을 만들 때 규칙 파일을 프롬프트에 붙여 결과를 비교해 봐요.",
+        "en": "When you need a short animation for a landing page or promo clip, attach the rule files to your prompt and compare the output with and without them."
+      },
+      "tags": ["prompt", "skill-hook"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "모션그래픽 30편 넘게 만들었더니, 결국 이 파일만 남았습니다 (무료 공개)",
+        "url": "https://www.youtube.com/watch?v=NNNKze2jfh8",
+        "channel": "김경원의 AI",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-16-3",
+      "title": { "ko": "context-mode 로 긴 세션 맥락 지키기", "en": "context-mode for long agent sessions" },
+      "what": {
+        "ko": "Claude Code·Codex 같은 코딩 에이전트를 오래 쓸 때 맥락이 흐려지는 문제를 줄인다고 소개된 오픈소스 도구예요. 효과를 뒷받침하는 벤치마크는 아직 없어요.",
+        "en": "An open source tool said to reduce context decay when you run coding agents like Claude Code or Codex for a long time. There is no benchmark backing the effect yet."
+      },
+      "use": {
+        "ko": "화면 하나를 오래 다듬는 긴 세션에서 켜 보고, 후반부 답의 정확도가 나아지는지 직접 비교해 봐요.",
+        "en": "Turn it on during a long session polishing one screen and check whether answers late in the session get more accurate."
+      },
+      "tags": ["tooling", "agent"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "클로드 코드가 쓸수록 멍청해지는 진짜 이유, 주간 깃허브 1위가 해결했습니다",
+        "url": "https://www.youtube.com/watch?v=0dGAFzTkriw",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    }
+  ],
+  "skipped": 40,
+  "pickIndexes": [41, 4, 9]
+}
