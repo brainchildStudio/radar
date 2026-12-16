@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T08:10:00+09:00",
+  "headline": {
+    "ko": "오늘은 계획과 코드 작성을 서로 다른 모델에 나눠 맡겨 보세요.",
+    "en": "Today, try giving planning and coding to different models."
+  },
+  "stats": { "total": 34, "youtube": 19, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-17-1",
+      "title": { "ko": "계획은 큰 모델, 코드는 작은 모델", "en": "Big model plans, small model codes" },
+      "what": {
+        "ko": "큰 모델이 계획과 검토를 맡고 GLM 같은 오픈 모델이 코드를 쓰게 나누는 방식을 소개하는 협찬 영상이에요. 영상은 저자 테스트에서 약 4배 저렴했다고 말하지만 측정 방법은 나와 있지 않아요.",
+        "en": "A sponsored video on splitting work so a large model plans and reviews while an open model like GLM writes the code. It says the author's test came out about 4x cheaper, but the method isn't shown."
+      },
+      "use": {
+        "ko": "화면 하나를 만들 때 계획과 검토만 큰 모델에 맡기고 구현은 저렴한 모델에 넘겨 비용과 결과를 비교해 볼 때 써요.",
+        "en": "Use it on your next screen: let the big model plan and review, hand the build to a cheaper model, and compare cost and result."
+      },
+      "tags": ["agent", "model"],
+      "effort": "large",
+      "needsKey": true,
+      "claim": true,
+      "source": {
+        "title": "You NEED to Stop Using One LLM for All Your AI Coding",
+        "url": "https://www.youtube.com/watch?v=iUk8zzzqHkU",
+        "channel": "Cole Medin",
+        "kind": "youtube",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-17-2",
+      "title": { "ko": "DeepSeek V4.1 Flash 로컬 실행", "en": "Run DeepSeek V4.1 Flash locally" },
+      "what": {
+        "ko": "새로 나온 오픈 모델 DeepSeek V4.1 Flash 를 LM Studio 나 GGUF 버전으로 내 컴퓨터에서 돌리는 방법과 하드웨어별 버전 고르기를 다룬 영상이에요. 벤치마크 주장은 확인되지 않았어요.",
+        "en": "A video on running the new open model DeepSeek V4.1 Flash on your own machine with LM Studio or GGUF builds, and picking a version for your hardware. The benchmark claims are unverified."
+      },
+      "use": {
+        "ko": "키 없이 로컬에서 돌릴 수 있는 코딩 보조 모델이 필요할 때, 내 장비에 맞는 버전부터 골라 짧은 작업으로 시험해 볼 때 써요.",
+        "en": "Use it when you want a coding helper that runs locally without a key: pick the build that fits your machine and test it on a small task."
+      },
+      "tags": ["model", "tooling"],
+      "effort": "large",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "Open Source AI Just Got Scary Good",
+        "url": "https://www.youtube.com/watch?v=RsK_2eLVZH8",
+        "channel": "Matthew Berman",
+        "kind": "youtube",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-17-3",
+      "title": { "ko": "스카이다이브로 화면 직접 조작", "en": "Skydive drives your Mac screen" },
+      "what": {
+        "ko": "말로 지시하면 챗GPT 가 맥 화면을 보면서 직접 클릭하고 입력하는 OpenAI 의 새 기능 스카이다이브를 정리한 영상이에요. 속도 수치는 OpenAI 자체 측정이고, 요금 조건은 본문에 없어요.",
+        "en": "A video summarizing Skydive, OpenAI's new feature where ChatGPT watches your Mac screen and clicks and types on spoken instructions. Speed figures are OpenAI's own, and pricing isn't stated."
+      },
+      "use": {
+        "ko": "직접 만든 화면의 가입이나 결제 흐름을 말로 시켜 끝까지 눌러 보게 하고, 막히는 지점을 찾을 때 써요.",
+        "en": "Use it to have the agent walk through a sign-up or checkout flow you built and see where it gets stuck."
+      },
+      "tags": ["ui-review", "agent"],
+      "effort": "large",
+      "needsKey": true,
+      "claim": true,
+      "source": {
+        "title": "키보드 마우스의 시대는 끝났다",
+        "url": "https://www.youtube.com/watch?v=N8qOYgzkEWw",
+        "channel": "혼잡스",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    }
+  ],
+  "skipped": 31,
+  "pickIndexes": [10, 16, 8]
+}
