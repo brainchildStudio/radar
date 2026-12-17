@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T08:10:00+09:00",
+  "headline": {
+    "ko": "만들기 전에 풀 문제 하나와 성공 지표부터 PRD 맨 위에 적어 보세요.",
+    "en": "Before building, write one problem and its success metric at the top of your PRD."
+  },
+  "stats": { "total": 32, "youtube": 17, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-18-1",
+      "title": { "ko": "문제 하나짜리 PRD 스킬", "en": "One-problem PRD skill" },
+      "what": {
+        "ko": "에이전트로 기능만 계속 늘리다 끝나지 않는 앱을 막으려고, 먼저 풀 문제 하나를 고르고 PRD 맨 위에 성공 지표를 적게 하는 방법이에요. 이를 담은 스킬이 GitHub 에 공개돼 있다고 해요.",
+        "en": "A way to stop agent-built apps from growing features forever: pick one problem first and put a success metric at the top of the PRD. The video says a skill for this is on GitHub."
+      },
+      "use": {
+        "ko": "작은 서비스를 에이전트에 맡기기 전에 이 스킬로 PRD 첫 줄을 정하고, 기능을 더할 때마다 그 지표에 닿는지 확인해요.",
+        "en": "Run it before handing a small project to your agent, then check each new feature against that one metric."
+      },
+      "tags": ["skill-hook", "prompt", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "If We Can Code \"100x\" Faster With AI, Why Don’t We Ship 100x Faster?",
+        "url": "https://www.youtube.com/watch?v=PZLC3WKuvK8",
+        "channel": "Cole Medin",
+        "kind": "youtube",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-18-2",
+      "title": { "ko": "MD 파일 두 장으로 만드는 모션그래픽", "en": "Motion graphics from two Markdown files" },
+      "what": {
+        "ko": "애프터 이펙트 없이 Claude 에 MD 파일 두 장과 용어 정리 HTML 만 주고 모션그래픽을 만든 사례예요. 쓴 파일은 무료로 받을 수 있어요.",
+        "en": "A motion graphic made without After Effects, by giving Claude two Markdown files and an HTML glossary. The files are a free download."
+      },
+      "use": {
+        "ko": "받은 MD 파일을 지침으로 붙여 소개 화면이나 짧은 홍보 영상을 HTML 애니메이션으로 뽑아 봐요. 같은 채널 평가 영상에 따르면 문구는 지어내기도 하니 꼭 고쳐 넣어요.",
+        "en": "Use the files as instructions to generate an intro screen or short promo as an HTML animation. A follow-up video notes the text can be made up, so replace it with your own."
+      },
+      "tags": ["prompt", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "애프터 이펙트 한 번도 안 쓰고 만든 모션그래픽",
+        "url": "https://www.youtube.com/watch?v=CufLtx6eD1U",
+        "channel": "김경원의 AI",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-18-3",
+      "title": { "ko": "ChatGPT 스카이다이브(맥)", "en": "ChatGPT Skydive on Mac" },
+      "what": {
+        "ko": "ChatGPT 맥 앱이 화면을 실시간으로 보면서 말로 시킨 대로 컴퓨터를 조작하는 기능이에요. 영상은 설치부터 프리미어 프로 편집까지 써 보고 단점도 짚어요.",
+        "en": "A ChatGPT Mac feature that watches your screen live and operates the computer from spoken instructions. The video covers setup, editing in Premiere Pro, and its weak spots."
+      },
+      "use": {
+        "ko": "만든 화면을 띄워 두고 말로 클릭 흐름을 따라가게 시켜, 손으로 하던 화면 점검을 대신 맡겨 봐요.",
+        "en": "Open a screen you built and talk it through a click path, as a hands-free pass over your UI."
+      },
+      "tags": ["agent", "ui-review", "tooling"],
+      "effort": "large",
+      "needsKey": true,
+      "claim": true,
+      "source": {
+        "title": "딸깍의 시대도 지났다, 말로만 시켜도 된다고? | 설치부터 응용까지",
+        "url": "https://www.youtube.com/watch?v=Yt2QMir98sk",
+        "channel": "김경원의 AI",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    }
+  ],
+  "skipped": 29,
+  "pickIndexes": [9, 4, 2]
+}
