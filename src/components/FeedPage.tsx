@@ -89,6 +89,9 @@ export function FeedPage({ focus }: { focus?: string } = {}) {
   }, [])
 
   const newest = latest(issues)
+  // 집 PC 가 쉰 날에도 예전 호가 「오늘」로 보이지 않게, 하루 넘게 비면 「마지막 호」로 적는다
+  const todayKst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)
+  const stale = !!newest && addDays(newest.date, 1) < todayKst
   const counts = useMemo(() => tagCounts(issues), [])
   const totalPicks = useMemo(() => issues.reduce((n, i) => n + i.picks.length, 0), [])
   const groups = useMemo(() => groupFeed(issues, mode, tag), [mode, tag])
@@ -104,7 +107,9 @@ export function FeedPage({ focus }: { focus?: string } = {}) {
         <>
           <section className="wrap lead-in">
             <div>
-              <p className="eyebrow">RADAR</p>
+              <p className="eyebrow">
+                RADAR · <time dateTime={newest.date}>{stale ? t(UI.lastIssue) + ' ' : ''}{monthDay(newest.date, lang)}</time>
+              </p>
               <h1>{t(UI.h1)}</h1>
               <p className="lead">{t(newest.headline)}</p>
               <div className="stats">

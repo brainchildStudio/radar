@@ -20,7 +20,7 @@ if (!existsSync(denyPath)) {
 const words = readFileSync(denyPath, "utf8").split("\n").map((w) => w.trim()).filter(Boolean);
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const rules = [
-  ...words.map((w) => ({ why: `금지어 ${w}`, re: new RegExp(`(^|[^\\p{L}\\p{N}_-])${escape(w)}($|[^\\p{L}\\p{N}_-])`, "iu") })),
+  ...words.map((w) => ({ why: `금지어 ${w}`, re: new RegExp(`(?<![\\p{Script=Latin}\\p{N}_])${escape(w)}(?![\\p{Script=Latin}\\p{N}_])`, "iu") })),
   { why: "파일 경로", re: /\/Users\/|~\/Works|[A-Z]:\\Users\\/ },
   { why: "메일 주소", re: /[\w.+-]+@[\w-]+\.[\w.]+/ },
   { why: "1인칭 맥락", re: /내 프로젝트|우리 앱|우리 팀|our app|my project/i },

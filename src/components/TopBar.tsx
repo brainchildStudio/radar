@@ -18,7 +18,7 @@ export function TopBar() {
       <div className="top-bar">
         <Link className="logo" to={href('/')} aria-label={t(SITE)}>
           <img src="/icon.webp" alt="" width="26" height="26" />
-          {t(SITE)}
+          <span className="logo-t">{t(SITE)}</span>
         </Link>
         <nav className="nav" aria-label={t(UI.menu)}>
           <NavLink to={href('/')} end>

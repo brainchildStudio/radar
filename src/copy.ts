@@ -6,7 +6,7 @@ export const MAIL = 'hello@brainchild.works'
 export const IG = 'https://www.instagram.com/brainchild.works_official/'
 export const TH = 'https://www.threads.com/@brainchild.works_official'
 export const TEAM = 'https://brainchild.works'
-export const STUDIO = 'https://brainchild-studio.vercel.app'
+export const STUDIO = 'https://www.brainchild.studio'
 
 export const UI = {
   issue: { ko: '이번 호', en: 'This issue' } as L,
@@ -15,6 +15,7 @@ export const UI = {
   menu: { ko: '메인', en: 'Main' } as L,
   lang: { ko: '언어', en: 'Language' } as L,
   h1: { ko: '오늘 써 볼 것', en: 'Worth trying today' } as L,
+  lastIssue: { ko: '마지막 호', en: 'Last issue' } as L,
   collected: { ko: '수집', en: 'Collected' } as L,
   tryList: { ko: '써 볼 것', en: 'To try' } as L,
   skipped: { ko: '넘긴 것', en: 'Skipped' } as L,

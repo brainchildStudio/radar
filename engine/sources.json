@@ -91,12 +91,8 @@
   },
   "reddit": {
     "limit": 15,
-    "subs": [
-      "ClaudeAI",
-      "ClaudeCode",
-      "LocalLLaMA",
-      "iOSProgramming"
-    ]
+    "subs": [],
+    "note": "12-17 비로그인 차단으로 11호 내내 0건이라 비움. 공식 API 키를 받으면 다시 넣기"
   },
   "hackernews": {
     "hours": 24,
