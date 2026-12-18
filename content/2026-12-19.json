@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T09:00:00+09:00",
+  "headline": {
+    "ko": "원하는 디자인 느낌은 형용사 대신 레퍼런스 하나로 에이전트에 말해 보세요.",
+    "en": "Tell your agent the look you want with one reference instead of a pile of adjectives."
+  },
+  "stats": { "total": 29, "youtube": 14, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-19-1",
+      "title": { "ko": "레퍼런스 하나로 느낌 전하기", "en": "One reference to set the look" },
+      "what": {
+        "ko": "AI 에게 디자인 느낌을 설명할 때 「애플 같은 유리 질감」처럼 이미 있는 레퍼런스 하나를 짚어 주라는 짧은 팁이에요.",
+        "en": "A short tip: when describing a visual style to an AI, point to one existing reference, like \"Apple-style frosted glass\", instead of listing adjectives."
+      },
+      "use": {
+        "ko": "새 화면이나 컴포넌트를 시킬 때 프롬프트 첫 줄에 레퍼런스 하나를 적고, 결과를 형용사만 쓴 버전과 나란히 비교해 봐요.",
+        "en": "Put a single reference in the first line of your next screen or component prompt and compare it side by side with an adjectives-only version."
+      },
+      "tags": ["prompt", "design-system"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "AI한테 원하는 느낌을 설명하는 가장 쉬운 방법",
+        "url": "https://www.youtube.com/watch?v=B4HSloqq0Xc",
+        "channel": "김경원의 AI",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-19-2",
+      "title": { "ko": "「하지 말 것」 목록 파일", "en": "A \"don't do\" list file" },
+      "what": {
+        "ko": "모션그래픽 영상을 30편 넘게 만들며 가장 쓸모 있었던 게 「하지 말 것」 목록이었다는 경험담이에요. 목록은 MD 파일로 나눠 줘요.",
+        "en": "A creator's takeaway from making 30+ motion graphics videos: the most useful asset was a list of things not to do. The list is shared as a Markdown file."
+      },
+      "use": {
+        "ko": "에이전트 결과에서 매번 고치는 실수를 MD 파일 하나에 쌓고, 화면을 만들 때마다 지침으로 함께 넘겨 봐요.",
+        "en": "Collect the mistakes you keep fixing in agent output into one Markdown file and pass it along as instructions every time you build a screen."
+      },
+      "tags": ["prompt", "skill-hook"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "모션그래픽 30편 만들며 모은 '하지 말 것' 목록",
+        "url": "https://www.youtube.com/watch?v=3UlrXLWevZ4",
+        "channel": "김경원의 AI",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-19-3",
+      "title": { "ko": "0prompt 프롬프트 인젝션 점검", "en": "0prompt injection testing" },
+      "what": {
+        "ko": "LLM 엔드포인트에 자동으로 레드티밍과 프롬프트 인젝션 공격을 보내 보는 오픈소스 도구로 소개됐어요.",
+        "en": "Introduced as an open-source tool that runs automated red-teaming and prompt injection attacks against an LLM endpoint."
+      },
+      "use": {
+        "ko": "AI 기능을 붙인 작은 앱을 배포하기 전에 내 엔드포인트에 한 번 돌려, 시스템 프롬프트가 새는지 확인해 봐요.",
+        "en": "Before shipping a small app with an AI feature, point it at your endpoint once to see whether the system prompt leaks."
+      },
+      "tags": ["app", "tooling"],
+      "effort": "large",
+      "needsKey": true,
+      "claim": true,
+      "source": {
+        "title": "0prompt – Automated red-teaming, prompt injection, for LLM endpoints",
+        "url": "https://news.ycombinator.com/item?id=50945211",
+        "channel": "Hacker News",
+        "kind": "hackernews",
+        "lang": "en"
+      }
+    }
+  ],
+  "skipped": 26,
+  "pickIndexes": [2, 1, 22]
+}
