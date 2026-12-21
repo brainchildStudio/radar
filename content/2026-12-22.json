@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T08:10:00+09:00",
+  "headline": {
+    "ko": "코딩 에이전트에 모션그래픽 스킬을 붙여 화면 소개 영상을 한 편 만들어 보세요.",
+    "en": "Add a motion graphics skill to your coding agent and make one short product video."
+  },
+  "stats": { "total": 9, "youtube": 9, "reddit": 0, "hackernews": 0 },
+  "picks": [
+    {
+      "id": "2026-12-22-1",
+      "title": { "ko": "Cinetic: 코딩 에이전트용 모션그래픽 스킬", "en": "Cinetic: a motion graphics skill for coding agents" },
+      "what": {
+        "ko": "Claude Code 나 Codex 가 만드는 모션그래픽 영상을 스튜디오 연출에 가깝게 다듬어 준다는 오픈소스 스킬이에요.",
+        "en": "An open source skill that claims to make the motion graphics Claude Code or Codex produce look closer to studio work."
+      },
+      "use": {
+        "ko": "만든 화면을 소개하는 10초짜리 영상을 스킬 없이 한 번, 스킬을 넣고 한 번 만들어 결과를 나란히 비교해 보세요.",
+        "en": "Make a 10-second intro video for a screen you built, once without the skill and once with it, and compare the two."
+      },
+      "tags": ["skill-hook", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "스튜디오 연출을 통째로 배운 AI 모션그래픽 스킬 #shorts",
+        "url": "https://www.youtube.com/watch?v=mSx8N49U5po",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-22-2",
+      "title": { "ko": "에이전트 규칙 파일 덜어내기", "en": "Prune your agent rule files" },
+      "what": {
+        "ko": "에이전트에게 주는 규칙은 쌓이기만 하고 잘 지워지지 않는다는 짧은 영상이에요. 한 팀에서 3주 만에 규칙 수 중앙값이 1,200% 늘었다는 수치를 듭니다.",
+        "en": "A short video on how agent rules pile up and rarely get removed. It cites one team whose median rule count grew 1,200% in three weeks."
+      },
+      "use": {
+        "ko": "지금 쓰는 프로젝트 지침 파일을 열어 최근 한 달 동안 실제로 걸린 적 없는 규칙을 골라 지우고, 다음 작업 결과가 달라지는지 보세요.",
+        "en": "Open your project instruction file, remove rules that never came up in the past month, and see whether your next task turns out any different."
+      },
+      "tags": ["prompt", "skill-hook"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "AI에게 규칙을 계속 추가하면 생기는 일 #shorts",
+        "url": "https://www.youtube.com/watch?v=157TwQ1C67Q",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-22-3",
+      "title": { "ko": "맡기기 전에 이해부터 맞추기", "en": "Agree on the goal before handing off work" },
+      "what": {
+        "ko": "AI 에게 한 말 중 상당 부분이 실제 목표와 상관없는 잡음일 수 있으니, 일을 맡기기 전에 서로의 이해를 먼저 맞추자는 짧은 영상이에요.",
+        "en": "A short video arguing that much of what we tell an AI is noise unrelated to the real goal, so you should align on the task before handing it off."
+      },
+      "use": {
+        "ko": "다음 화면 작업을 맡길 때 바로 만들게 하지 말고, 목표와 완료 조건을 에이전트가 자기 말로 다시 적게 한 뒤 고쳐서 시작해 보세요.",
+        "en": "Before your next UI task, ask the agent to restate the goal and the done criteria in its own words, fix what is off, then let it start."
+      },
+      "tags": ["prompt", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "AI가 내 말을 못 알아듣는 진짜 이유 #shorts",
+        "url": "https://www.youtube.com/watch?v=dbAn7KkUkTM",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-22-4",
+      "title": { "ko": "Decepticon: 내 서비스를 직접 공격해 보는 AI 레드팀 도구", "en": "Decepticon: an AI red team tool that attacks your own service" },
+      "what": {
+        "ko": "AI 가 해커처럼 서비스를 실제로 공격해 보며 약점을 찾는다는 오픈소스 보안 점검 도구예요.",
+        "en": "An open source security tool where an AI tries to attack your service the way a real attacker would, to find weak spots."
+      },
+      "use": {
+        "ko": "배포 전인 작은 앱의 스테이징 주소에만 돌려 보고, 찾은 문제를 에이전트에게 고치게 하는 흐름을 시험해 보세요.",
+        "en": "Run it only against the staging URL of a small app you have not shipped yet, then have your agent fix whatever it finds."
+      },
+      "tags": ["tooling", "deploy"],
+      "effort": "large",
+      "needsKey": true,
+      "claim": true,
+      "source": {
+        "title": "AI 해커 등장, 내 서비스를 직접 털어 본다 #shorts",
+        "url": "https://www.youtube.com/watch?v=LPpA9fqRDHI",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    }
+  ],
+  "skipped": 5,
+  "pickIndexes": [2, 6, 5, 1]
+}
