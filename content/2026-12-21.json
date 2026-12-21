@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T08:10:00+09:00",
+  "headline": {
+    "ko": "오늘은 대부분 논쟁 글이라, 코딩 에이전트 작업 공간 하나와 Bun 1.5 컴파일러만 가볍게 살펴봐요.",
+    "en": "Mostly debate threads today. Two light things to check: a shared workspace for coding agents and the Bun 1.5 compiler."
+  },
+  "stats": { "total": 17, "youtube": 2, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-21-1",
+      "title": { "ko": "Vespin: 코딩 에이전트용 채팅형 작업 공간", "en": "Vespin: a chat-style workspace for coding agents" },
+      "what": {
+        "ko": "여러 코딩 에이전트를 슬랙처럼 채널과 대화 단위로 모아 보는 작업 공간이라고 소개된 프로젝트예요. 본문을 확인하지 못해 실제 기능 범위는 사이트에서 봐야 해요.",
+        "en": "A project pitched as a Slack-like workspace where several coding agents work in channels and threads. The details were not available, so check the site for what it actually does."
+      },
+      "use": {
+        "ko": "에이전트 여러 개에 화면 작업을 나눠 맡길 때, 진행 상황을 한곳에서 보는 방식이 맞는지 작은 프로젝트로 시험해 보세요.",
+        "en": "If you split UI work across several agents, try it on a small project to see whether one shared view of their progress helps."
+      },
+      "tags": ["agent", "tooling"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": { "title": "Show HN: Vespin – a Slack style workspace for coding agents", "url": "https://vespin.dev/", "channel": "Hacker News", "kind": "hackernews", "lang": "en" }
+    },
+    {
+      "id": "2026-12-21-2",
+      "title": { "ko": "Bun 1.5 컴파일러 공개", "en": "Bun 1.5 opens its compiler" },
+      "what": {
+        "ko": "Bun 1.5 에서 자바스크립트를 미리 컴파일하는 기능이 모두에게 열렸다는 기사예요. 메모리 절감 수치는 기사 주장이고 공식 릴리스 노트로는 확인하지 못했어요.",
+        "en": "An article says Bun 1.5 opens its ahead-of-time JavaScript compiler to everyone. The memory savings figure comes from the article and is not confirmed by official release notes."
+      },
+      "use": {
+        "ko": "에이전트로 만든 작은 CLI 나 스크립트를 Bun 1.5 로 빌드해 보고, 실행 속도와 메모리가 실제로 달라지는지 비교해 보세요.",
+        "en": "Build a small CLI or script your agent wrote with Bun 1.5 and compare startup time and memory against your current setup."
+      },
+      "tags": ["tooling"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": { "title": "Bun 1.5: the compiler behind Claude Code's 40% memory cut opens to everyone", "url": "https://thenewstack.io/bun-javascript-aot-compiler/", "channel": "Hacker News", "kind": "hackernews", "lang": "en" }
+    }
+  ],
+  "skipped": 15,
+  "pickIndexes": [13, 10]
+}
