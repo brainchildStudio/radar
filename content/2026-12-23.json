@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T08:06:00+09:00",
+  "headline": {
+    "ko": "마음에 드는 GitHub 저장소가 있다면, 설치하기 전에 주소를 Claude에 넘겨 점검부터 맡겨 보세요.",
+    "en": "Found a GitHub repo you like? Give Claude the URL and have it checked before you install anything."
+  },
+  "stats": { "total": 40, "youtube": 25, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-23-1",
+      "title": { "ko": "설치 전에 저장소 점검 맡기기", "en": "Have Claude check a repo before you install it" },
+      "what": {
+        "ko": "개발자가 아닌 사람이 GitHub 저장소를 AI 에이전트와 함께 읽고 쓰는 방법을 다룬 대담이에요. 설치하기 전에 스타, 이슈, 유지보수 상태, 유료 구독이 필요한지를 먼저 보라고 권해요.",
+        "en": "A conversation about how non-developers can read and use GitHub repos with an AI agent. It suggests looking at stars, issues, maintenance and any paid subscription before installing."
+      },
+      "use": {
+        "ko": "새 스킬이나 UI 라이브러리를 들이기 전에 저장소 주소를 Claude에 주고, 이 네 가지와 설치할 때 실행되는 것을 정리해 달라고 해 보세요.",
+        "en": "Before adding a new skill or UI library, give Claude the repo URL and ask for a summary of those four points plus what runs on install."
+      },
+      "tags": ["agent", "tooling"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": false,
+      "source": {
+        "title": "Want to use a GitHub repo but don't know how? just ask claude",
+        "url": "https://www.youtube.com/watch?v=SPEqYSJbp8s",
+        "channel": "Greg Isenberg",
+        "kind": "youtube",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-23-2",
+      "title": { "ko": "Opus 5.6 effort 낮춰서 써 보기", "en": "Try Opus 5.6 at a lower effort setting" },
+      "what": {
+        "ko": "Claude Opus 5.6의 effort 설정(로우, 미디엄, 하이)을 어떻게 고를지 다룬 영상이에요. 로우로도 전작의 맥스보다 점수가 높고 비용은 7분의 1이라고 주장해요.",
+        "en": "A video on choosing between low, medium and high effort in Claude Opus 5.6. It claims low effort scores above the previous model's max setting at a seventh of the cost."
+      },
+      "use": {
+        "ko": "같은 화면 수정 작업을 로우와 하이로 한 번씩 맡겨 결과와 사용량을 비교하고, 차이가 없는 작업은 로우로 돌려 보세요.",
+        "en": "Run the same UI edit once on low and once on high, compare the result and usage, and keep low for tasks where you see no difference."
+      },
+      "tags": ["model", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "오푸스 5.6이 스스로 리뷰하는 영상 ㄷㄷ",
+        "url": "https://www.youtube.com/watch?v=oPzgvrsf-Dw",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-23-3",
+      "title": { "ko": "말로 PC를 조작하는 오픈소스 3종", "en": "Three open source tools for controlling a PC by voice" },
+      "what": {
+        "ko": "OpenAI Skydive의 무료 대안으로 Freefall, DeskDive, NOCA를 소개하는 짧은 영상이에요. 음성 조작, 위험한 클릭 앞에서 멈추고 확인하기, 가상 PC 여러 대 실행을 특징으로 들어요.",
+        "en": "A short video presenting Freefall, DeskDive and NOCA as free alternatives to OpenAI Skydive. It highlights voice control, pausing to confirm risky clicks, and running several virtual PCs."
+      },
+      "use": {
+        "ko": "하나를 골라 테스트용 환경에 깔고, 만든 화면을 말로 눌러 보게 하면서 반복 확인 작업을 맡길 만한지 살펴보세요.",
+        "en": "Install one in a test environment and have it click through a screen you built, to see whether it can take over repetitive checks."
+      },
+      "tags": ["agent", "ui-review", "tooling"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "오픈AI 스카이다이브 공짜 대안 3종 (Freefall·DeskDive·NOCA) #shorts",
+        "url": "https://www.youtube.com/watch?v=C0Z8zji6LX8",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-23-4",
+      "title": { "ko": "에이전트를 대화 전체로 평가하기", "en": "Judge an agent by the whole conversation" },
+      "what": {
+        "ko": "답변 하나하나가 아니라 대화 전체의 경험으로 에이전트를 평가하자는 영상이에요. Langfuse에 쌓인 대화 기록에서 사용자가 같은 말을 반복하거나 포기한 지점을 찾는 코딩 에이전트용 스킬을 소개해요.",
+        "en": "A video arguing that agents should be judged on the whole conversation, not single replies. It introduces a coding agent skill that searches Langfuse traces for places where users repeat themselves or give up."
+      },
+      "use": {
+        "ko": "챗봇이 들어간 앱을 운영한다면 최근 대화 기록을 이 관점으로 훑어, 사용자가 막힌 곳부터 화면과 프롬프트를 고쳐 보세요.",
+        "en": "For anyone running a chatbot: review recent conversations this way, then start by fixing the screens and prompts where people got stuck."
+      },
+      "tags": ["agent", "skill-hook"],
+      "effort": "large",
+      "needsKey": true,
+      "claim": true,
+      "source": {
+        "title": "THIS Is What Separates Great AI Agents From Bad Ones (Agent Experience)",
+        "url": "https://www.youtube.com/watch?v=LUknbl8bMIQ",
+        "channel": "Cole Medin",
+        "kind": "youtube",
+        "lang": "en"
+      }
+    }
+  ],
+  "skipped": 36,
+  "pickIndexes": [10, 3, 4, 8]
+}
