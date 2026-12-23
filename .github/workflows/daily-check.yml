@@ -1,0 +1,35 @@
+# 오늘 글이 사이트에 나갔는지 하루 한 번 본다. 없으면 실패로 끝내고, GitHub 이 실패 메일을 보낸다.
+# 발행은 집 맥이 08:00 에 한다. 늦은 날이 09:30 쯤이라 11:23 에 확인한다.
+name: daily-check
+
+on:
+  schedule:
+    - cron: '23 2 * * *' # 11:23 KST
+  workflow_dispatch:
+    inputs:
+      day:
+        description: '확인할 날짜(YYYY-MM-DD). 비우면 오늘'
+        required: false
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 오늘 글이 RSS 에 있는지 확인
+        env:
+          DAY: ${{ inputs.day }}
+        run: |
+          DAY="${DAY:-$(TZ=Asia/Seoul date +%F)}"
+          if ! RSS="$(curl -fsS --retry 3 --retry-all-errors --max-time 30 https://radar.brainchild.studio/rss.xml)"; then
+            echo "::error::사이트의 rss.xml 을 받지 못했습니다"
+            exit 1
+          fi
+          if grep -qF "/d/$DAY?" <<< "$RSS"; then
+            echo "$DAY 글이 있습니다"
+          else
+            echo "::error::$DAY 글이 없습니다. 집 맥의 engine/data/logs/$DAY.log 를 보세요. OAuth session expired 가 있으면 claude 에 다시 로그인하세요"
+            exit 1
+          fi
