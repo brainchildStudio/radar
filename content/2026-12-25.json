@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T08:05:00+09:00",
+  "headline": {
+    "ko": "Claude를 구독 중이라면 연말 2배 사용량이 적용됐는지 보고, 미뤄 둔 큰 작업부터 맡겨 보세요.",
+    "en": "If you pay for Claude, check whether the holiday 2x usage applies to you, then hand it a big task you have been putting off."
+  },
+  "stats": { "total": 30, "youtube": 15, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-25-1",
+      "title": { "ko": "Claude 연말 2배 사용량", "en": "Claude 2x usage over the holidays" },
+      "what": {
+        "ko": "Claude 구독자의 사용량 한도가 새해 무렵까지 2배로 늘었다고 알리는 영상이에요. 정확한 조건과 종료일은 계정의 사용량 화면에서 먼저 확인하세요.",
+        "en": "A video saying Claude subscribers get double usage through the new year. Check the usage page in your account for the exact terms and end date."
+      },
+      "use": {
+        "ko": "한도가 걱정돼 미뤄 둔 전체 화면 검수나 컴포넌트 정리 같은 긴 작업을 이번 주에 맡겨 보세요.",
+        "en": "Use the extra room this week for long jobs you held back on, such as reviewing every screen or cleaning up components."
+      },
+      "tags": ["agent", "ui-review"],
+      "effort": "large",
+      "needsKey": true,
+      "claim": true,
+      "source": {
+        "title": "If you have a Claude sub, watch this",
+        "url": "https://www.youtube.com/watch?v=vndWIXZtD1A",
+        "channel": "Theo - t3.gg",
+        "kind": "youtube",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-25-2",
+      "title": { "ko": "Codex $audiogen", "en": "Codex $audiogen" },
+      "what": {
+        "ko": "Codex 입력창에서 $audiogen 을 불러 효과음, 환경음, 배경음악, 음성을 만드는 기능이에요. 영상에 따르면 ChatGPT Go 이상 플랜이 필요하고, API와 기존 오디오 파일 편집은 아직 지원하지 않아요.",
+        "en": "Type $audiogen in Codex to make sound effects, ambient sound, background music and speech. The video says it needs ChatGPT Go or higher, and that the API and editing existing audio files are not supported yet."
+      },
+      "use": {
+        "ko": "만들고 있는 작은 앱의 버튼음이나 완료 알림음을 몇 가지 뽑아 화면에 붙여 비교해 보세요.",
+        "en": "Generate a few button or completion sounds for a small app you are building and compare them in the actual screens."
+      },
+      "tags": ["app", "tooling"],
+      "effort": "large",
+      "needsKey": true,
+      "claim": true,
+      "source": {
+        "title": "OpenAI 코덱스 신기능 $audiogen 써보세요",
+        "url": "https://www.youtube.com/watch?v=kEwHD4NyiMc",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-25-3",
+      "title": { "ko": "Agent Theater", "en": "Agent Theater" },
+      "what": {
+        "ko": "Claude Code 에이전트들이 일하는 모습을 픽셀아트 무대로 보여 주는 플러그인이에요. 코드는 GitHub 저장소 tarqmamdouh/agent-theater 에 있어요.",
+        "en": "A Claude Code plugin that shows your agents at work on a pixel-art stage. The code is on GitHub at tarqmamdouh/agent-theater."
+      },
+      "use": {
+        "ko": "에이전트 여러 개에 화면 작업을 나눠 맡길 때 켜 두고, 누가 무엇을 하는지 터미널 로그 대신 눈으로 따라가 보세요. 설치 전에 저장소의 훅과 권한을 먼저 읽어 보세요.",
+        "en": "Keep it open when you split screen work across several agents, so you can follow who is doing what without reading terminal logs. Read the repo's hooks and permissions before you install it."
+      },
+      "tags": ["agent", "tooling"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "보기 힘든 터미널을 픽셀 캐릭터로 #shorts",
+        "url": "https://www.youtube.com/watch?v=gfEuG4V10EU",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    }
+  ],
+  "skipped": 27,
+  "pickIndexes": [11, 10, 9]
+}
