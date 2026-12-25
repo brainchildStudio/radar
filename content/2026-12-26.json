@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T08:05:00+09:00",
+  "headline": {
+    "ko": "오늘은 화면 작업을 맡길 때 목표와 평가 기준부터 적어 보세요.",
+    "en": "Today, try starting a UI task by writing down the goal and how you'll judge it."
+  },
+  "stats": { "total": 24, "youtube": 9, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-26-1",
+      "title": { "ko": "Opus 5.6에 일 맡기는 다섯 가지 방법", "en": "Five ways to brief Opus 5.6" },
+      "what": {
+        "ko": "Claude Opus 5.6에 일을 맡기는 방법을 다섯 가지로 정리한 영상이에요. 목표와 평가 기준만 정하기, 직접 예시 보여 주기, 짧은 지시 덧붙이기, 확인 범위 정하기, 작업에 맞는 모델 고르기를 권해요.",
+        "en": "A video that boils working with Claude Opus 5.6 down to five habits: set only the goal and the criteria, show your own examples, add short follow-ups, define what to check, and match the model to the task."
+      },
+      "use": {
+        "ko": "다음 화면 작업을 맡길 때 세세한 순서 대신 목표, 평가 기준, 참고 화면 한 장, 확인할 범위를 적어 결과를 비교해 보세요.",
+        "en": "On your next screen, replace step-by-step instructions with a goal, criteria, one reference screen and a list of what to check, then compare the results."
+      },
+      "tags": ["prompt", "model", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "클로드 헌법이 바뀌었습니다 사용법도 바꾸세요",
+        "url": "https://www.youtube.com/watch?v=YG0eFz1mX0I",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-26-2",
+      "title": { "ko": "Claude Code 사용 팁 저장소", "en": "A repo of Claude Code tips" },
+      "what": {
+        "ko": "Claude Code 사용 팁을 모은 GitHub 저장소 claude-code-best-practice를 소개하는 짧은 영상이에요. Claude Code를 만든 사람의 팁도 담겨 있다고 해요.",
+        "en": "A short video about claude-code-best-practice, a GitHub repo that collects Claude Code tips. It says the repo includes tips from the creator of Claude Code."
+      },
+      "use": {
+        "ko": "저장소를 훑어보고 지금 쓰는 지침 파일이나 작업 방식에 맞는 팁을 하나만 골라, 작은 화면 수정에 먼저 적용해 보세요.",
+        "en": "Skim the repo, pick one tip that fits your instruction file or workflow, and test it on a small UI fix first."
+      },
+      "tags": ["agent", "prompt"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "별 7.4만 개, 클로드 코드 교과서 #shorts",
+        "url": "https://www.youtube.com/watch?v=EmoFc803ps8",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-26-3",
+      "title": { "ko": "MCP를 지원하는 픽셀 아트 편집기 Microsprite", "en": "Microsprite, a pixel art editor with MCP" },
+      "what": {
+        "ko": "Godot와 Phaser로 내보내기와 MCP를 지원한다고 소개하는 픽셀 아트 편집기예요. 가격과 로그인 조건은 글 제목만으로는 알 수 없어요.",
+        "en": "A pixel art editor that says it supports Godot and Phaser export, plus MCP. The post title doesn't tell us about pricing or sign-in."
+      },
+      "use": {
+        "ko": "Phaser로 작은 웹 게임을 만들 때 캐릭터나 아이콘 하나를 그려 내보내고, 게임 화면에 바로 들어가는지 확인해 보세요.",
+        "en": "If you're making a small web game in Phaser, draw one character or icon, export it, and see whether it drops cleanly into your game."
+      },
+      "tags": ["tooling", "app"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+        "url": "https://news.ycombinator.com/item?id=51051388",
+        "channel": "Hacker News",
+        "kind": "hackernews",
+        "lang": "en"
+      }
+    }
+  ],
+  "skipped": 21,
+  "pickIndexes": [4, 5, 15]
+}
