@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T08:04:00+09:00",
+  "headline": {
+    "ko": "작업 순서 대신 목표와 확인 기준을 적어서 에이전트에게 맡겨 보세요.",
+    "en": "Try giving your agent a goal and a way to check it, not a list of steps."
+  },
+  "stats": { "total": 22, "youtube": 7, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-27-1",
+      "title": { "ko": "목표와 기준으로 맡기기", "en": "Brief with goals and criteria" },
+      "what": {
+        "ko": "Claude Code를 만든 사람의 사용법이 어떻게 바뀌었는지 12가지로 정리했다는 영상이에요. 순서 대신 목표와 기준을 주고, AI가 결과를 스스로 검증하게 하라는 내용이 들어 있어요.",
+        "en": "A video that sums up, in 12 points, how the creator of Claude Code has changed the way they work with AI. Two of its themes are giving goals and criteria instead of steps, and having the AI verify its own results."
+      },
+      "use": {
+        "ko": "화면 하나를 맡길 때 작업 순서를 빼고 목표와 통과 기준(예: 좁은 폭에서 글자가 잘리지 않기)만 적은 뒤, 스크린샷으로 직접 확인하고 끝내게 해 보세요.",
+        "en": "On your next screen, skip the steps: write the goal and pass criteria (say, no clipped text at narrow widths), then ask the agent to check its own screenshots before it finishes."
+      },
+      "tags": ["agent", "prompt", "ui-review"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "클로드를 쓰신다면 꼭 보세요. 창시자가 1년 만에 바꾼 '2027 AI 사용법'",
+        "url": "https://www.youtube.com/watch?v=X-ePaLL0JPg",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    }
+  ],
+  "skipped": 21,
+  "pickIndexes": [3]
+}
