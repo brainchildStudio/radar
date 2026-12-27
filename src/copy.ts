@@ -3,8 +3,8 @@ import type { L } from './lib/data.ts'
 /* 화면 문구. 한국어 라벨은 명사형 */
 export const SITE: L = { ko: '테크 레이더', en: 'Tech Radar' }
 export const MAIL = 'hello@brainchild.works'
-export const IG = 'https://www.instagram.com/brainchild.works_official/'
-export const TH = 'https://www.threads.com/@brainchild.works_official'
+export const IG = 'https://www.instagram.com/brainchild.works.official/'
+export const TH = 'https://www.threads.com/@brainchild.works.official'
 export const TEAM = 'https://brainchild.works'
 export const STUDIO = 'https://www.brainchild.studio'
 
