@@ -1,5 +1,5 @@
 #!/bin/zsh
-# 공개판 다이제스트를 사이트 레포(brainchildStudio/radar)의 content/<날짜>.json 으로 커밋·푸시하고 Vercel 에 배포한다.
+# 공개판 다이제스트를 사이트 레포(brainchildStudio/radar)의 content/<날짜>.json 으로 커밋·푸시하고 Cloudflare Pages 에 배포한다.
 # 누수 검사(public-guard)에 걸리면 그날은 올리지 않는다. 사람이 쓰는 사이트 클론은 건드리지 않고 data/public-site-repo 얕은 사본에서만 커밋한다.
 # 사용: scripts/public-publish.sh [YYYY-MM-DD] [--no-deploy]
 set -eu
@@ -18,9 +18,8 @@ done
 SRC="data/digest-public/$DAY.json"
 REPO="data/public-site-repo"
 REMOTE="git@github-personal:brainchildStudio/radar.git"
-# Vercel 프로젝트 연결(Vercel 팀 brainchild-projects, 프로젝트 radar)
-VERCEL_ORG="team_9I51mSERJMldcrL7aRlIqBfR"
-VERCEL_PROJECT="prj_ie5heO0sjonXQcXwGNC0iNnX0Obq"
+# 배포 도구(개인 Cloudflare Pages). 토큰은 키체인 cloudflare-personal 에서 읽는다
+CF_PAGES="${RADAR_CF_PAGES:-$HOME/Works_jiyu/.claude/scripts/cf-pages.mjs}"
 
 [[ -f "$SRC" ]] || { echo "공개 다이제스트가 없습니다: $SRC"; exit 1; }
 
@@ -50,8 +49,7 @@ echo "사이트 레포에 올림: content/$DAY.json ($(git -C "$REPO" rev-parse 
 
 # 3) 배포(GitHub 자동 배포가 없어 CLI 로)
 if (( DEPLOY )); then
-  mkdir -p "$REPO/.vercel"
-  printf '{"projectId":"%s","orgId":"%s","projectName":"radar"}\n' "$VERCEL_PROJECT" "$VERCEL_ORG" > "$REPO/.vercel/project.json"
-  vercel deploy --prod --yes --cwd "$REPO" >/dev/null
+  (cd "$REPO" && CI=1 pnpm install --frozen-lockfile >/dev/null && pnpm build >/dev/null)
+  node "$CF_PAGES" "$REPO/dist" brainchild-radar --config "$REPO/vercel.json" >/dev/null
   echo "배포함: https://radar.brainchild.studio/d/$DAY"
 fi

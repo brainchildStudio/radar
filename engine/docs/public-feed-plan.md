@@ -12,7 +12,7 @@ AI 로 화면을 만드는 디자이너·1인 빌더가 아침에 3분 읽고 �
 - 요약 `summarize.mjs` (haiku) -> `data/summaries/`, `data/digest-input/<날짜>.md`
 - 고르기 스킬 `radar-digest-public`: 고정된 「독자 상」(아래) 하나로 고른다. 출력은 한·영 JSON(`data/digest-public/<날짜>.json`).
 - 누수 검사 `scripts/public-guard.mjs`: 발행 전에 공개 JSON 을 훑어 앱·레포 이름, 메일, 계정, 홈 폴더 경로가 하나라도 있으면 발행을 멈춘다. 금지어 목록은 레포 밖(`~/.config/radar/deny.txt`)에 둔다.
-- 자동 발행 `scripts/public-publish.sh`: 공개 JSON 을 사이트 레포 `content/<날짜>.json` 으로 복사, 누수 검사 통과 시에만 커밋·푸시하고 Vercel 에 배포한다.
+- 자동 발행 `scripts/public-publish.sh`: 공개 JSON 을 사이트 레포 `content/<날짜>.json` 으로 복사, 누수 검사 통과 시에만 커밋·푸시하고 Cloudflare Pages 에 배포한다.
 - 진입점 `run-public.sh`: 수집 -> 요약 -> 고르기 -> 발행.
 - 사이트 `radar.brainchild.studio`: 정적 사이트(Vite + React + TS). 화면 셋.
   - 오늘: 머리 한 문장, 「써 볼 것」 최대 5개(무엇·누구에게·노력·출처), 「넘긴 것」 개수.

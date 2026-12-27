@@ -19,7 +19,7 @@ npm run summarize     # inbox 항목마다 한국어 요약(haiku)을 data/summa
 ./run-public.sh       # 수집 -> 요약 -> 공개판 고르기(claude -p) -> 누수 검사 -> 사이트 발행
 ```
 
-- 공개판은 `data/digest-public/<날짜>.json` 에 생기고, `scripts/public-publish.sh` 가 누수 검사를 통과한 날만 `data/public-site-repo`(사이트 레포 얕은 사본)에 `content/<날짜>.json` 으로 커밋·푸시한 뒤 Vercel 에 배포합니다. 사람이 쓰는 사이트 클론은 건드리지 않습니다.
+- 공개판은 `data/digest-public/<날짜>.json` 에 생기고, `scripts/public-publish.sh` 가 누수 검사를 통과한 날만 `data/public-site-repo`(사이트 레포 얕은 사본)에 `content/<날짜>.json` 으로 커밋·푸시한 뒤 Cloudflare Pages 에 배포합니다. 사람이 쓰는 사이트 클론은 건드리지 않습니다.
 - 발행 없이 확인하려면 `scripts/public-guard.mjs data/digest-public/<날짜>.json` 으로 검사만 돌립니다.
 - 같은 날 다시 돌리면 새 항목만 같은 inbox 에 더해집니다. 이미 본 항목은 `data/seen.json` 이 거릅니다.
 - `data/` 와 `.venv/` 는 git 에 올리지 않습니다. 로그는 `data/logs/<날짜>.log`.
