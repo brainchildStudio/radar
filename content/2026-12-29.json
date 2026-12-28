@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T08:05:00+09:00",
+  "headline": {
+    "ko": "Claude Code가 토큰을 어디에 쓰는지 cost-xray로 먼저 살펴보세요.",
+    "en": "Start by checking where Claude Code spends its tokens with cost-xray."
+  },
+  "stats": { "total": 23, "youtube": 8, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-29-1",
+      "title": { "ko": "cost-xray로 토큰 사용처 보기", "en": "See token use with cost-xray" },
+      "what": {
+        "ko": "Claude Code가 토큰을 어디에 쓰는지 보여 준다는 공개 저장소 도구예요. 영상의 비용 비교는 조건마다 한 번씩만 돌린 결과라 참고로만 보세요.",
+        "en": "A tool in a public repo that is said to show where Claude Code spends tokens. The video's cost comparison comes from one run per condition, so treat it as a rough hint."
+      },
+      "use": {
+        "ko": "화면 하나를 만드는 작업에 돌려 보고, 토큰이 많이 드는 곳부터 지침이나 스킬을 줄여 보세요.",
+        "en": "Run it on a task that builds one screen, then trim instructions or skills where the most tokens go."
+      },
+      "tags": ["tooling", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "클로드 코드 쓸 때 토큰이 어디서 새는지 찾아 주는 도구 #shorts",
+        "url": "https://www.youtube.com/watch?v=jdqgba3OIvQ",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-29-2",
+      "title": { "ko": "T3 Code에서 에이전트 결과 비교하기", "en": "Compare agents in T3 Code" },
+      "what": {
+        "ko": "T3 Code 한 화면에서 여러 코딩 에이전트를 쓰는 튜토리얼이에요. 같은 영상 소스를 Codex, Claude Code, Gemini에 주고 편집 결과를 비교해요.",
+        "en": "A tutorial on using several coding agents from one screen in T3 Code. It gives Codex, Claude Code and Gemini the same footage and compares the edits."
+      },
+      "use": {
+        "ko": "같은 화면 시안 요청을 쓰고 있는 에이전트 두 개에 주고, 결과를 나란히 보며 작업별로 맡길 쪽을 정해 보세요.",
+        "en": "Give two agents you already use the same screen brief, then compare the results to decide which one gets which kind of work."
+      },
+      "tags": ["agent", "tooling", "model"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "I Combined Claude, ChatGPT & Gemini (and Finally Solved Video Editing)",
+        "url": "https://www.youtube.com/watch?v=r-36rTcO_h4",
+        "channel": "Riley Brown",
+        "kind": "youtube",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2026-12-29-3",
+      "title": { "ko": "nanolize로 3D 영상 만들기", "en": "Make 3D video with nanolize" },
+      "what": {
+        "ko": "블렌더를 이용해 코드로 3D 영상을 만든다는 NVlabs 저장소예요. 영상 설명에는 결과 품질이나 필요한 사양이 나와 있지 않아요.",
+        "en": "An NVlabs repo that is said to make 3D video from code using Blender. The video description says nothing about output quality or hardware needs."
+      },
+      "use": {
+        "ko": "랜딩 페이지에 넣을 몇 초짜리 3D 소개 장면을 에이전트에게 코드로 만들게 해 보세요.",
+        "en": "Ask your agent to code a 3D intro clip a few seconds long for a landing page."
+      },
+      "tags": ["skill-hook", "tooling"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "엔비디아가 공개한, 코드로 4분짜리 영화를 만드는 AI 스킬 #shorts #ai #클로드코드",
+        "url": "https://www.youtube.com/watch?v=MwH1-WhzGmE",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    }
+  ],
+  "skipped": 20,
+  "pickIndexes": [3, 5, 2]
+}
