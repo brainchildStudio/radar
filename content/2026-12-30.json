@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T08:25:00+09:00",
+  "headline": {
+    "ko": "클로드 데스크톱을 쓴다면 앱 버전부터 확인해 보세요.",
+    "en": "Claude Desktop users: start by checking which version is installed."
+  },
+  "stats": { "total": 30, "youtube": 15, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-30-1",
+      "title": { "ko": "클로드 데스크톱 버전 확인", "en": "Check your Claude Desktop version" },
+      "what": {
+        "ko": "클로드 앱에 사용자에게 알리지 않고 기기를 검사하는 테스트 코드가 있었다는 논란을 정리한 영상이에요. 영상은 기본(stable) 20.3155.2, 최신(latest) 20.9373.0, 순차 배포(staggered) 19.39161.8 이상이면 데스크톱 앱에서 그 코드가 빠졌다고 해요.",
+        "en": "A short explainer on the test code in Claude's apps that checked users' devices without telling them. It says the code is gone from the desktop app as of stable 20.3155.2, latest 20.9373.0 and staggered 19.39161.8."
+      },
+      "use": {
+        "ko": "작업용 컴퓨터의 클로드 데스크톱 버전을 이 번호와 비교하고, 더 낮으면 업데이트한 뒤 영상 설명에 있는 공식 안내문도 읽어 보세요.",
+        "en": "Compare the version on your work machine with these numbers, update if yours is older, and read the official notice linked in the video description."
+      },
+      "tags": ["tooling", "agent"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "당신의 키보드 입력 횟수까지 셌다… | '스파이웨어’ 논란",
+        "url": "https://www.youtube.com/watch?v=FOQPzmj-DxY",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-30-2",
+      "title": { "ko": "에이전트에게 맡길 언어 고르기", "en": "Pick the language your agent works in" },
+      "what": {
+        "ko": "프로그래밍 언어와 개발 환경이 에이전트를 잡아 주는 틀 역할을 하고, 프롬프트보다 결과를 더 크게 좌우한다고 말하는 해설 영상이에요. 러스트와 로블록스 사례를 들어요.",
+        "en": "A commentary video arguing that the language and dev environment act as the agent's guardrails and shape results more than the prompt does. It uses Rust and Roblox as examples."
+      },
+      "use": {
+        "ko": "작은 화면 하나를 같은 프롬프트로 자바스크립트와 엄격한 타입스크립트에서 각각 만들게 하고, 고쳐 달라고 한 횟수를 비교해 보세요.",
+        "en": "Have your agent build one small screen from the same prompt in plain JavaScript and in strict TypeScript, then compare how many fixes you had to ask for."
+      },
+      "tags": ["agent", "tooling"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "에이전트 하네스의 본질, 결국 ‘언어’입니다",
+        "url": "https://www.youtube.com/watch?v=R9y5bbFaoyU",
+        "channel": "MINDUNG",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-30-3",
+      "title": { "ko": "Kanti TTS", "en": "Kanti TTS" },
+      "what": {
+        "ko": "글을 음성으로 바꾸는 오픈소스 모델이에요. 제목에 따르면 크기가 254KB이고 CPU만으로 돌아가요. 지원 언어와 음질은 확인하지 못했어요.",
+        "en": "An open-source text-to-speech model. The post title says it is 254KB and runs on CPU only. We could not confirm supported languages or voice quality."
+      },
+      "use": {
+        "ko": "작은 앱에 안내 문구 읽어 주기를 넣고 싶을 때, 문장 몇 개를 먼저 들어 보고 쓸 만한지 판단해 보세요.",
+        "en": "If you want a small app to read short prompts aloud, listen to a few sample sentences first and decide whether it is good enough."
+      },
+      "tags": ["app", "model"],
+      "effort": "medium",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+        "url": "https://news.ycombinator.com/item?id=51104266",
+        "channel": "Hacker News",
+        "kind": "hackernews",
+        "lang": "en"
+      }
+    }
+  ],
+  "skipped": 27,
+  "pickIndexes": [6, 7, 20]
+}
