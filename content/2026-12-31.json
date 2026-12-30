@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T08:06:00+09:00",
+  "headline": {
+    "ko": "마음에 드는 화면 하나를 골라 한 부분씩 따라 만들어 보세요.",
+    "en": "Pick one screen you like and rebuild it piece by piece."
+  },
+  "stats": { "total": 25, "youtube": 10, "reddit": 0, "hackernews": 15 },
+  "picks": [
+    {
+      "id": "2026-12-31-1",
+      "title": {
+        "ko": "좋은 작품을 한 컷씩 따라 만들기",
+        "en": "Copy good work one shot at a time"
+      },
+      "what": {
+        "ko": "AI 결과물이 아쉬울 때 해 볼 세 가지를 다룬 영상이에요. 좋은 작품을 자주 보고, 한 컷씩 따라 만들고, 공개해서 반응을 받으라고 해요. 참고 사이트로 비핸스, 어워즈, 모빈 등이 나오고, 모빈은 가입이 필요하고 전체 보기는 유료예요.",
+        "en": "A video on three habits for when AI output falls short: look at good work often, recreate it one shot at a time, and publish it to get reactions. It points to reference sites such as Behance, Awwwards and Mobbin. Mobbin needs an account, and full access is paid."
+      },
+      "use": {
+        "ko": "새 화면을 시작하기 전에 참고 화면 하나를 고르고, 코딩 에이전트에게 한 구역씩 따라 만들게 하면서 원본과 나란히 비교해 보세요.",
+        "en": "Before starting a new screen, choose one reference, have your coding agent recreate it section by section, and compare each part side by side with the original."
+      },
+      "tags": ["ui-review", "prompt"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "AI로 똑같이 따라 했는데 왜 저 퀄리티가 안 나올까? | 해결 방법 3가지",
+        "url": "https://www.youtube.com/watch?v=vlvzLMIGpWc",
+        "channel": "혼잡스",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2026-12-31-2",
+      "title": {
+        "ko": "대시보드는 브랜드 디자인부터 고르기",
+        "en": "Choose a brand style before the dashboard"
+      },
+      "what": {
+        "ko": "브랜드 디자인을 먼저 고르고 그 프롬프트를 붙여 넣어 엑셀 대시보드의 모양을 바꾸는 쇼츠예요. 영상 속 디자인 사이트의 로그인·결제 조건은 확인하지 못했어요.",
+        "en": "A short on restyling an Excel dashboard by picking a brand design first and pasting in its prompt. We could not confirm whether the design site it uses needs a login or payment."
+      },
+      "use": {
+        "ko": "대시보드를 만들 때 색, 글꼴, 간격 규칙을 프롬프트 맨 앞에 적고, 같은 데이터로 두세 가지 스타일을 뽑아 비교해 보세요.",
+        "en": "When building a dashboard, put color, type and spacing rules at the top of the prompt, then generate two or three styles from the same data and compare them."
+      },
+      "tags": ["prompt", "design-system"],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "source": {
+        "title": "만들 때마다 비슷한 대시보드? 브랜드 디자인부터 고르세요⚡️#shorts",
+        "url": "https://www.youtube.com/watch?v=t6S66Eo0zH0",
+        "channel": "오빠두엑셀",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    }
+  ],
+  "skipped": 23,
+  "pickIndexes": [4, 2]
+}
