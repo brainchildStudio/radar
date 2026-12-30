@@ -4,6 +4,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { decodeEntities, stripHtml, htmlToText, extractLinks, youtubeIds, isSponsored } from './lib.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DATA = join(ROOT, 'data');
@@ -43,15 +44,7 @@ async function get(url, accept) {
   return response.text();
 }
 
-function decodeEntities(text) {
-  return text
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, '&');
-}
-
 const tag = (xml, name) => decodeEntities(xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`))?.[1] ?? '').trim();
-const stripHtml = (html) => decodeEntities(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 function addItem(item) {
   count(item.source, 'fetched');
@@ -156,10 +149,16 @@ async function collectYoutube() {
       const published = tag(entry, 'published');
       if (Date.parse(published) < cutoff) continue;
       const videoId = tag(entry, 'yt:videoId');
+      const title = tag(entry, 'title');
+      // 링크·본편·협찬 표시는 설명란 전체에서 뽑고, 저장하는 글만 자른다
+      const description = tag(entry, 'media:description');
       const item = {
         key: `yt:${videoId}`, source: 'youtube', sourceName: channel.name, lang: channel.lang,
-        title: tag(entry, 'title'), url: `https://www.youtube.com/watch?v=${videoId}`,
-        published, description: tag(entry, 'media:description').slice(0, 1500),
+        title, url: `https://www.youtube.com/watch?v=${videoId}`,
+        published, description: description.slice(0, 1500),
+        links: extractLinks(description), videoRefs: youtubeIds(description),
+        short: /href="[^"]*\/shorts\//.test(entry) || /#shorts\b/i.test(`${title} ${description}`),
+        sponsored: isSponsored(description),
       };
       if (addItem(item)) await attachTranscript(item);
     }
@@ -174,6 +173,7 @@ function redditFromJson(sub, body) {
     published: new Date(data.created_utc * 1000).toISOString(),
     score: data.score, comments: data.num_comments,
     text: (data.selftext ?? '').slice(0, 1500), link: data.is_self ? undefined : data.url,
+    links: extractLinks(data.is_self ? '' : data.url, data.selftext),
   }));
 }
 
@@ -183,6 +183,7 @@ function redditFromRss(sub, xml) {
     title: tag(entry, 'title'), url: entry.match(/<link href="([^"]+)"/)?.[1],
     published: tag(entry, 'published') || tag(entry, 'updated'),
     text: stripHtml(tag(entry, 'content')).slice(0, 1500),
+    links: extractLinks(htmlToText(tag(entry, 'content'))),
   }));
 }
 
@@ -218,11 +219,15 @@ async function collectHackerNews() {
       failures.push(`hn "${query}": ${error.message}`);
     }
   }
-  [...hits.values()].sort((a, b) => b.points - a.points).slice(0, maxItems).forEach((hit) => addItem({
-    key: `hn:${hit.objectID}`, source: 'hackernews', sourceName: 'Hacker News',
-    title: hit.title, url: `https://news.ycombinator.com/item?id=${hit.objectID}`, link: hit.url ?? undefined,
-    published: hit.created_at, score: hit.points, comments: hit.num_comments,
-  }));
+  [...hits.values()].sort((a, b) => b.points - a.points).slice(0, maxItems).forEach((hit) => {
+    const text = htmlToText(hit.story_text);
+    addItem({
+      key: `hn:${hit.objectID}`, source: 'hackernews', sourceName: 'Hacker News',
+      title: hit.title, url: `https://news.ycombinator.com/item?id=${hit.objectID}`, link: hit.url ?? undefined,
+      published: hit.created_at, score: hit.points, comments: hit.num_comments,
+      text: text.slice(0, 1500) || undefined, links: extractLinks(hit.url, text),
+    });
+  });
 }
 
 if (!existsSync(YT_DLP)) say('yt-dlp 가 없습니다. README 의 설치 명령을 먼저 실행하세요. 자막 없이 진행합니다.');

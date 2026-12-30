@@ -26,7 +26,7 @@ LOG="data/logs/$(date +%F).log"
   echo "== $(date '+%F %T') public digest"
   # 공개판은 이 폴더의 inbox·요약만 읽는다(--add-dir 없음). 누수 검사를 통과한 날만 사이트에 올린다.
   if claude -p "/radar-digest-public" \
-      --allowedTools "Read" "Glob" "Grep" "Write(/${ENGINE_DIR}/data/digest-public/**)" "Edit(/${ENGINE_DIR}/data/digest-public/**)" "Bash(date:*)" "Bash(jq:*)" "Bash(grep:*)" "Bash(ls:*)" "Bash(node scripts/public-guard.mjs:*)" \
+      --allowedTools "Read" "Glob" "Grep" "Write(/${ENGINE_DIR}/data/digest-public/**)" "Edit(/${ENGINE_DIR}/data/digest-public/**)" "Bash(date:*)" "Bash(jq:*)" "Bash(grep:*)" "Bash(ls:*)" "Bash(node scripts/public-guard.mjs:*)" "Bash(node scripts/public-check.mjs:*)" \
     && [[ -f "data/digest-public/$(date +%F).json" ]]; then
     echo "== $(date '+%F %T') public publish"
     zsh scripts/public-publish.sh || { echo "공개 사이트 올리기 실패"; exit 1; }

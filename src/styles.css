@@ -112,11 +112,16 @@ ul,ol{list-style:none}
 .m-src{display:inline-flex;align-items:center;gap:4px;color:var(--mut)}
 .m-src:hover{color:var(--w)}
 .m-src svg{width:10px;height:10px}
+.m-tool{display:inline-flex;align-items:center;gap:4px;padding:3px 0;font-weight:700;color:var(--w)}
+.m-tool:hover{text-decoration:underline;text-underline-offset:3px}
+.m-tool svg{width:10px;height:10px}
 .claim{padding:0 8px;border:1px solid var(--ln2);border-radius:99px;line-height:1.7;font-family:var(--sans);font-size:11.5px;color:var(--mut)}
 .r-tags{margin-left:auto;font-family:var(--sans);font-size:12px}
 .end{display:flex;align-items:center;gap:12px;margin-top:20px;padding:24px 0 0 330px;border-top:1px solid var(--ln);font-size:14px;color:var(--faint)}
 .end i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--faint)}
 .end time{font-family:var(--mono);font-size:12.5px}
+.end a{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ln2)}
+.end a:hover{color:var(--w)}
 
 /* footer (studio base.css) */
 .sf{border-top:1px solid var(--ln);margin-top:40px;padding:48px 0 28px;font-size:14px;color:var(--mut)}
@@ -196,4 +201,7 @@ ul,ol{list-style:none}
 .stub-go{display:inline-flex;align-items:center;height:44px;margin-top:28px;padding:0 18px;border-radius:99px;border:1px solid var(--ln2);font-size:14.5px;font-weight:600;color:var(--mut)}
 .stub-go:hover{border-color:var(--mut);color:var(--ink)}
 @media (max-width:899px){.stub{padding-block:56px 24px}}
-.grp[id]{scroll-margin-top:var(--top)}
+/* /d/<날짜> 로 내려갔을 때 첫 제목이 위에 붙는 줄에 가리지 않게, 주제 줄 높이만큼 띄운다 */
+.grp[id]{scroll-margin-top:calc(var(--top) + 66px)}
+@media (max-width:479px){.grp[id]{scroll-margin-top:calc(var(--top) + 58px)}}
+.grp .empty{padding:28px 0}

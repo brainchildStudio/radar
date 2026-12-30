@@ -11,6 +11,9 @@ export interface Pick {
   effort: 'small' | 'medium' | 'large'
   needsKey: boolean
   claim: boolean
+  /* 아래 둘은 2026-12-31 호부터 붙는다. 옛 호에는 없다 */
+  sponsored?: boolean
+  tool?: { url: string }
   source: { title: string; url: string; channel: string; kind: 'youtube' | 'reddit' | 'hackernews'; lang: Lang }
 }
 
@@ -18,6 +21,8 @@ export interface Digest {
   version: number
   date: string
   generatedAt: string
+  /* 실제 발행 시각. 옛 호에는 없다 */
+  publishedAt?: string
   headline: L
   stats: { total: number; youtube: number; reddit: number; hackernews: number }
   picks: Pick[]
@@ -40,6 +45,27 @@ export function buildIssues(digests: Digest[]): Issue[] {
 
 export function latest(issues: Issue[]): Issue | undefined {
   return issues[issues.length - 1]
+}
+
+/* 메인에 싣는 호 수 */
+export const RECENT = 7
+
+/* 메인 피드에 보일 호. 주소의 날짜가 그보다 오래됐으면 그날로 끝나는 묶음 */
+export function recentIssues(list: Issue[], focus?: string): Issue[] {
+  const recent = list.slice(-RECENT)
+  if (!focus || recent.some((i) => i.date === focus)) return recent
+  return list.filter((i) => i.date <= focus).slice(-RECENT)
+}
+
+/* 지난 호 검색: 머리 문장, 제목, 설명, 원문 제목, 채널 이름 */
+export function searchIssues(list: Issue[], query: string): Issue[] {
+  const q = query.trim().toLowerCase()
+  if (!q) return list
+  return list.filter((i) =>
+    [i.headline.ko, i.headline.en, ...i.picks.flatMap((p) => [p.title.ko, p.title.en, p.what.ko, p.what.en, p.source.title, p.source.channel])].some((s) =>
+      s?.toLowerCase().includes(q),
+    ),
+  )
 }
 
 export function findIssue(issues: Issue[], date: string): Issue | undefined {
@@ -86,8 +112,8 @@ export function addDays(date: string, n: number): string {
   return d.toISOString().slice(0, 10)
 }
 
-/* tag 가 null 이면 전체. 고른 것이 없는 묶음은 뺀다 */
-export function groupFeed(list: Issue[], mode: 'day' | 'week', tag: string | null): Group[] {
+/* tag 가 null 이면 전체. 고른 것이 없는 묶음은 빼되, 주소로 찾아온 날(keep)은 주제를 거르지 않을 때 남긴다 */
+export function groupFeed(list: Issue[], mode: 'day' | 'week', tag: string | null, keep?: string): Group[] {
   const map = new Map<string, Group>()
   for (const day of [...list].sort((a, b) => b.date.localeCompare(a.date))) {
     const key = mode === 'day' ? day.date : weekStart(day.date)
@@ -98,7 +124,7 @@ export function groupFeed(list: Issue[], mode: 'day' | 'week', tag: string | nul
     for (const pick of day.picks) if (!tag || pick.tags.includes(tag)) g.picks.push({ pick, date: day.date })
     map.set(key, g)
   }
-  return [...map.values()].filter((g) => g.picks.length > 0)
+  return [...map.values()].filter((g) => g.picks.length > 0 || (!tag && g.key === keep))
 }
 
 /* 분야별 고른 건수, 많은 순 */

@@ -38,8 +38,16 @@ export const UI = {
     en: 'Restates what the source says. Not a result we verified ourselves.',
   } as L,
   firstIssue: { ko: '첫 호', en: 'First issue' } as L,
+  olderIssues: { ko: '지난 호 전체 보기', en: 'See all past issues' } as L,
+  openTool: { ko: '도구 열기', en: 'Open tool' } as L,
+  sponsored: { ko: '협찬', en: 'Sponsored' } as L,
+  sponsoredTip: {
+    ko: '원문에 협찬을 받았다고 적혀 있어요.',
+    en: 'The source says it was paid for by a sponsor.',
+  } as L,
   none: { ko: '아직 발행된 호가 없어요.', en: 'No issues yet.' } as L,
   emptyFilter: { ko: '이 주제로 고른 것이 아직 없어요.', en: 'Nothing picked for this topic yet.' } as L,
+  emptyDay: { ko: '이날은 고른 것이 없어요.', en: 'Nothing was picked on this day.' } as L,
   soon: { ko: '준비 중이에요. 곧 열어요.', en: 'Coming soon.' } as L,
   toFeed: { ko: '이번 호로', en: 'Back to this issue' } as L,
   lost: { ko: '찾을 수 없는 주소', en: 'Page not found' } as L,
@@ -88,6 +96,9 @@ export const ARCHIVE = {
   open: { ko: '이 호 보기', en: 'Open issue' } as L,
   empty: { ko: '아직 지난 호가 없어요. 첫 호가 나오면 여기에 쌓여요.', en: 'No past issues yet. They will pile up here once the first one is out.' } as L,
   latest: { ko: '최신', en: 'Latest' } as L,
+  find: { ko: '검색', en: 'Search' } as L,
+  findHint: { ko: '도구, 채널, 낱말', en: 'Tool, channel or word' } as L,
+  noMatch: { ko: '찾는 내용이 없어요.', en: 'Nothing matches your search.' } as L,
 }
 
 /* 소개 화면(/about). 기준 설명은 공개판 스킬(radar-digest-public)과 public-feed-plan 의 사실만 옮긴 것 */
@@ -175,6 +186,10 @@ export const ABOUT = {
   metaClaimVideo: {
     ko: '영상이 말하는 기능을 공식 문서나 릴리스 노트로 확인하지 못했다는 표시예요.',
     en: 'The video describes a feature we could not confirm in official docs or release notes.',
+  } as L,
+  metaSponsored: {
+    ko: '원문에 협찬을 받았다고 적혀 있다는 표시예요. 협찬 영상도 써 볼 만하면 실어요.',
+    en: 'The source says it was sponsored. Sponsored videos still make the list when they are worth trying.',
   } as L,
   metaTags: {
     ko: '주제는 아래 아홉 가지 중 1~3개가 붙어요.',

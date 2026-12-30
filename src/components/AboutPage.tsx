@@ -224,6 +224,12 @@ export function AboutPage() {
           </div>
           <div>
             <dt>
+              <span className="ab-chip is-claim">{t(UI.sponsored)}</span>
+            </dt>
+            <dd>{t(ABOUT.metaSponsored)}</dd>
+          </div>
+          <div>
+            <dt>
               <span className="ab-chip">{lang === 'ko' ? '주제' : 'Topic'}</span>
             </dt>
             <dd>

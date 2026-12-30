@@ -116,6 +116,16 @@
     "delayMs": 8000
   },
   "delayMs": 2500,
+  "rules": {
+    "note": "공개판 고르기의 숫자는 여기서만 바꿈. 채널은 하루 channelPerDay 건, 최근 window 호(오늘 포함) 중 channelPerWindow 호까지(7호의 3분의 1이라 2)",
+    "historyDays": 14,
+    "window": 7,
+    "channelPerWindow": 2,
+    "channelPerDay": 1,
+    "uncapped": ["Hacker News"],
+    "dailyTools": ["github.com/anthropics/claude-code", "github.com/openai/codex"],
+    "excerptChars": 900
+  },
   "summarize": {
     "model": "haiku",
     "batchSize": 8,

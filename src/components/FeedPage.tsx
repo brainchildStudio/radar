@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import { EFFORT, TAGS, UI } from '../copy.ts'
-import { addDays, groupFeed, issues, latest, skippedOf, tagCounts, type Issue } from '../lib/data.ts'
+import { addDays, groupFeed, issues, latest, recentIssues, skippedOf, tagCounts, type Issue } from '../lib/data.ts'
 import { useLang } from '../lib/i18n.tsx'
 import { monthDay, monthOnly, weekday } from '../lib/lang.ts'
 
@@ -70,11 +71,21 @@ function Strip({ days }: { days: Issue[] }) {
 }
 
 export function FeedPage({ focus }: { focus?: string } = {}) {
-  const { t, lang } = useLang()
+  const { t, lang, href } = useLang()
   useEffect(() => {
     if (!focus) return
     const el = document.getElementById(`d-${focus}`)
-    if (el) el.scrollIntoView({ block: 'start' })
+    if (!el) return
+    el.scrollIntoView({ block: 'start' })
+    // 웹 글꼴이 늦게 오면 위쪽 높이가 줄어 첫 제목이 고정 줄 밑으로 밀린다. 그 사이 손대지 않았으면 다시 맞춘다
+    const y = window.scrollY
+    let live = true
+    document.fonts?.ready.then(() => {
+      if (live && Math.abs(window.scrollY - y) < 2) el.scrollIntoView({ block: 'start' })
+    })
+    return () => {
+      live = false
+    }
   }, [focus])
   const [tag, setTag] = useState<string | null>(null)
   const [mode, setMode] = useState<'day' | 'week'>('day')
@@ -92,13 +103,15 @@ export function FeedPage({ focus }: { focus?: string } = {}) {
   // 집 PC 가 쉰 날에도 예전 호가 「오늘」로 보이지 않게, 하루 넘게 비면 「마지막 호」로 적는다
   const todayKst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)
   const stale = !!newest && addDays(newest.date, 1) < todayKst
-  const counts = useMemo(() => tagCounts(issues), [])
-  const totalPicks = useMemo(() => issues.reduce((n, i) => n + i.picks.length, 0), [])
-  const groups = useMemo(() => groupFeed(issues, mode, tag), [mode, tag])
+  const list = useMemo(() => recentIssues(issues, focus), [focus])
+  const counts = useMemo(() => tagCounts(list), [list])
+  const totalPicks = list.reduce((n, i) => n + i.picks.length, 0)
+  const groups = useMemo(() => groupFeed(list, mode, tag, mode === 'day' ? focus : undefined), [list, mode, tag, focus])
   const shown = groups.reduce((n, g) => n + g.picks.length, 0)
   const tagName = (k: string) => (TAGS[k] ? t(TAGS[k]) : k)
   const chartDays = issues.slice(-CHART_DAYS)
   const oldest = issues[0]
+  const hasOlder = list[0] !== oldest
 
   let n = 0
   return (
@@ -177,7 +190,7 @@ export function FeedPage({ focus }: { focus?: string } = {}) {
                 {groups.length === 0 && <p className="empty">{t(UI.emptyFilter)}</p>}
                 {groups.map((g) => {
                   const title = mode === 'day' ? monthDay(g.key, lang) : `${monthDay(g.key, lang)} ~ ${monthDay(addDays(g.key, 6), lang)}`
-                  const sub = mode === 'day' ? weekday(g.key, lang) : lang === 'ko' ? `${g.days.length}일 수집` : `${g.days.length} days`
+                  const sub = mode === 'day' ? weekday(g.key, lang) : lang === 'ko' ? `${g.days.length}개 호` : `${g.days.length} issues`
                   return (
                     <section className="grp" key={mode + g.key} id={mode === 'day' ? `d-${g.key}` : undefined} aria-label={title}>
                       <header className="grp-h">
@@ -198,6 +211,7 @@ export function FeedPage({ focus }: { focus?: string } = {}) {
                           <p className="mix-t">{lang === 'ko' ? `${g.total}건 중 ${g.pickedAll}건` : `${g.pickedAll} of ${g.total}`}</p>
                         </div>
                       </header>
+                      {g.picks.length === 0 && <p className="empty">{t(UI.emptyDay)}</p>}
                       <ol className="rows">
                         {g.picks.map(({ pick: p, date }) => (
                           <li key={p.id} style={{ ['--i' as string]: Math.min(n++, 14) }}>
@@ -215,6 +229,19 @@ export function FeedPage({ focus }: { focus?: string } = {}) {
                                     <Ext />
                                   </a>
                                 </span>
+                                {p.tool && /^https?:\/\//i.test(p.tool.url) && (
+                                  <span>
+                                    <a href={p.tool.url} className="m-tool" target="_blank" rel="noopener noreferrer">
+                                      {t(UI.openTool)}
+                                      <Ext />
+                                    </a>
+                                  </span>
+                                )}
+                                {p.sponsored && (
+                                  <span className="claim" title={t(UI.sponsoredTip)}>
+                                    {t(UI.sponsored)}
+                                  </span>
+                                )}
                                 {mode === 'week' && <span className="r-d">{monthDay(date, lang)}</span>}
                                 <span>
                                   {t(UI.effort)} {t(EFFORT[p.effort] ?? EFFORT.small)}
@@ -237,8 +264,14 @@ export function FeedPage({ focus }: { focus?: string } = {}) {
                 {oldest && (
                   <p className="end">
                     <i aria-hidden="true" />
-                    <span>{t(UI.firstIssue)}</span>
-                    <time dateTime={oldest.date}>{oldest.date}</time>
+                    {hasOlder ? (
+                      <Link to={href('/archive')}>{t(UI.olderIssues)}</Link>
+                    ) : (
+                      <>
+                        <span>{t(UI.firstIssue)}</span>
+                        <time dateTime={oldest.date}>{oldest.date}</time>
+                      </>
+                    )}
                   </p>
                 )}
               </div>

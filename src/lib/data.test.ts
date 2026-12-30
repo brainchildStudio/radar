@@ -92,3 +92,43 @@ describe('메인 피드 묶음', () => {
     expect(tagCounts(list)).toEqual([['a', 2], ['b', 2]])
   })
 })
+
+import { recentIssues, searchIssues } from './data.ts'
+
+describe('메인은 최근 7호, 지난 호는 검색', () => {
+  const list = buildIssues(Array.from({ length: 20 }, (_, n) => d(`2026-12-${String(n + 1).padStart(2, '0')}`)))
+  const dates = (l: { date: string }[]) => l.map((i) => i.date.slice(8))
+  it('호가 늘어도 7호만', () => {
+    expect(dates(recentIssues(list))).toEqual(['14', '15', '16', '17', '18', '19', '20'])
+    expect(dates(recentIssues(list, '2026-12-16'))).toEqual(dates(recentIssues(list)))
+  })
+  it('오래된 날짜 주소는 그날로 끝나는 7호', () => {
+    expect(dates(recentIssues(list, '2026-12-10'))).toEqual(['04', '05', '06', '07', '08', '09', '10'])
+    expect(dates(recentIssues(list, '2026-12-02'))).toEqual(['01', '02'])
+  })
+  it('제목·채널을 대소문자 없이 찾고, 빈 검색어는 전부', () => {
+    const one = buildIssues([
+      {
+        ...d('2026-12-05'),
+        picks: [
+          {
+            id: 'x',
+            title: { ko: 'Kanti 로 시안', en: 'Mockups with Kanti' },
+            what: { ko: '화면', en: 'Screens' },
+            use: { ko: '시안', en: 'Drafts' },
+            tags: [],
+            effort: 'small',
+            needsKey: false,
+            claim: false,
+            source: { title: 'Video', url: 'u', channel: 'Some Channel', kind: 'youtube', lang: 'en' },
+          },
+        ],
+      },
+      d('2026-12-06'),
+    ])
+    expect(dates(searchIssues(one, ' kanti '))).toEqual(['05'])
+    expect(dates(searchIssues(one, 'some channel'))).toEqual(['05'])
+    expect(searchIssues(one, 'zzz')).toEqual([])
+    expect(searchIssues(one, '  ')).toBe(one)
+  })
+})

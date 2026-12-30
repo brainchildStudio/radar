@@ -1,11 +1,11 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { ARCHIVE, UI } from '../copy.ts'
-import { groupByMonth, issues, type Issue } from '../lib/data.ts'
+import { groupByMonth, issues, searchIssues, type Issue } from '../lib/data.ts'
 import { useLang } from '../lib/i18n.tsx'
 import { monthDay, weekday } from '../lib/lang.ts'
 import '../archive.css'
 
-const months = groupByMonth(issues)
 const newestDate = issues.length ? issues[issues.length - 1].date : ''
 
 function monthTitle(key: string, lang: 'ko' | 'en') {
@@ -16,11 +16,11 @@ function monthTitle(key: string, lang: 'ko' | 'en') {
 function Row({ issue }: { issue: Issue }) {
   const { t, lang, href } = useLang()
   const picked = issue.picks.length
-  const titles = issue.picks.slice(0, 2).map((p) => t(p.title))
+  const titles = issue.picks.map((p) => t(p.title))
   const stats = lang === 'ko' ? `수집 ${issue.stats.total}건 중 ${picked}건을 골랐어요` : `${picked} of ${issue.stats.total} picked`
   return (
     <li>
-      <Link className="ar-row" to={href(`/d/${issue.date}`)} aria-label={`${monthDay(issue.date, lang)} ${weekday(issue.date, lang)}, ${t(ARCHIVE.open)}, ${stats}`}>
+      <Link className="ar-row" to={href(`/d/${issue.date}`)} aria-label={[`${monthDay(issue.date, lang)} ${weekday(issue.date, lang)}`, t(ARCHIVE.open), ...titles, stats].join(', ')}>
         <span className="ar-date">
           <b>{+issue.date.slice(8)}</b>
           <span>{weekday(issue.date, lang)}</span>
@@ -57,6 +57,10 @@ function Row({ issue }: { issue: Issue }) {
 
 export function ArchivePage() {
   const { t, lang } = useLang()
+  const [query, setQuery] = useState('')
+  const found = searchIssues(issues, query)
+  const months = groupByMonth(found)
+  const searching = query.trim() !== ''
   const totalPicks = issues.reduce((n, i) => n + i.picks.length, 0)
   return (
     <main id="main" className="archive">
@@ -74,9 +78,19 @@ export function ArchivePage() {
             </span>
           </p>
         )}
+        {issues.length > 0 && (
+          <div className="ar-find">
+            <label htmlFor="ar-q">{t(ARCHIVE.find)}</label>
+            <input id="ar-q" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t(ARCHIVE.findHint)} autoComplete="off" />
+            <p role="status" aria-live="polite">
+              {searching && found.length > 0 ? (lang === 'ko' ? `${found.length}개 호` : `${found.length} issues`) : ''}
+              {searching && found.length === 0 ? t(ARCHIVE.noMatch) : ''}
+            </p>
+          </div>
+        )}
       </section>
       <section className="wrap ar-list">
-        {months.length === 0 && <p className="empty">{t(ARCHIVE.empty)}</p>}
+        {issues.length === 0 && <p className="empty">{t(ARCHIVE.empty)}</p>}
         {months.map((g) => (
           <section className="ar-mon" key={g.key} aria-labelledby={`m-${g.key}`}>
             <header className="ar-ms">
@@ -91,7 +105,7 @@ export function ArchivePage() {
             </ol>
           </section>
         ))}
-        {months.length > 0 && <p className="ar-end">{t(UI.firstIssue)} {issues[0].date}</p>}
+        {!searching && months.length > 0 && <p className="ar-end">{t(UI.firstIssue)} {issues[0].date}</p>}
       </section>
     </main>
   )
