@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T08:10:00+09:00",
+  "headline": {
+    "ko": "Gemini API를 쓰는 앱이 있다면 오늘 오른 요금부터 확인해 보세요.",
+    "en": "Building on the Gemini API? Start by checking today's price change."
+  },
+  "stats": {
+    "total": 30,
+    "youtube": 15,
+    "reddit": 0,
+    "hackernews": 15
+  },
+  "picks": [
+    {
+      "id": "2027-01-01-1",
+      "title": {
+        "ko": "Gemini Flash API 요금 다시 계산하기",
+        "en": "Recheck your Gemini Flash API costs"
+      },
+      "what": {
+        "ko": "1월 1일부터 Gemini 3.8 Flash와 3.6 Flash의 유료 API 요금이 두 배가 된다는 글이에요. 100만 토큰당 입력은 0.75달러에서 1.50달러, 출력은 3.75달러에서 7.50달러로 오르고, Flash-Lite는 이번 인상에서 빠졌다고 해요.",
+        "en": "A post saying paid API prices for Gemini 3.8 Flash and 3.6 Flash double on January 1. Per 1M tokens, input goes from $0.75 to $1.50 and output from $3.75 to $7.50. Flash-Lite is not part of this increase, it says."
+      },
+      "use": {
+        "ko": "앱에 Gemini Flash를 붙여 두었다면 공식 요금표와 지난달 사용량으로 새 비용을 계산하고, 간단한 작업은 Flash-Lite로 바꿔 결과를 비교해 보세요.",
+        "en": "For any app that uses Gemini Flash, work out the new cost from the official pricing page and last month's usage, then try Flash-Lite on simpler tasks and compare the results."
+      },
+      "tags": [
+        "model",
+        "app"
+      ],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "sponsored": false,
+      "tool": {
+        "url": "https://ai.google.dev/gemini-api/docs/pricing"
+      },
+      "source": {
+        "title": "2027 inflation comes early: Gemini Flash API prices double Jan 1",
+        "url": "https://news.ycombinator.com/item?id=51130664",
+        "channel": "Hacker News",
+        "kind": "hackernews",
+        "lang": "en"
+      }
+    },
+    {
+      "id": "2027-01-01-2",
+      "title": {
+        "ko": "영상은 스토리보드부터 확인하고 뽑기",
+        "en": "Check the storyboard before generating video"
+      },
+      "what": {
+        "ko": "시나리오는 Claude, 캐릭터 이미지는 Codex, 영상은 힉스필드 CLI에 나눠 맡겨 릴스를 만드는 과정을 보여 주는 영상이에요. 스토리보드와 캐릭터 시트를 먼저 확인해 토큰을 아끼고, 잘 나온 과정은 Claude 스킬로 저장해요. 힉스필드 요금은 영상 설명에 없어요.",
+        "en": "A walkthrough of making reels with the work split up: Claude writes the script, Codex draws the characters and the Higgsfield CLI renders the video. It reviews the storyboard and character sheet first to save tokens, then saves what worked as a Claude skill. The description does not list Higgsfield pricing."
+      },
+      "use": {
+        "ko": "앱 소개 영상을 만들 때 스토리보드를 먼저 받아 고친 뒤 영상을 뽑고, 마음에 든 순서는 스킬로 남겨 다음 영상에 다시 써 보세요.",
+        "en": "For an app promo, ask for a storyboard and fix it before rendering any video, then save the steps you liked as a skill for the next one."
+      },
+      "tags": [
+        "agent",
+        "skill-hook"
+      ],
+      "effort": "large",
+      "needsKey": true,
+      "claim": true,
+      "sponsored": false,
+      "tool": {
+        "url": "https://higgsfield.ai"
+      },
+      "source": {
+        "title": "릴스 레퍼런스부터 영상 자동화까지, 클로드한테 시키는 방법 | 클로드 x 힉스필드",
+        "url": "https://www.youtube.com/watch?v=Z8vETShvIJ0",
+        "channel": "김경원의 AI",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    },
+    {
+      "id": "2027-01-01-3",
+      "title": {
+        "ko": "드로이드팟: AI 비서에게 안드로이드 공기계 맡기기",
+        "en": "DroidPod: let an AI assistant use a spare Android phone"
+      },
+      "what": {
+        "ko": "안 쓰는 안드로이드 폰에 깔면 피클, 뮤즈 같은 AI 비서가 그 폰을 조작하게 해 주는 무료 오픈소스 앱이에요. 1.0에는 밖에서 폰 화면을 직접 이어받는 기능과 내장 브라우저가 들어갔어요. 연결할 AI 비서는 따로 있어야 해요.",
+        "en": "A free, open-source app that lets AI assistants such as Pickle and Muse operate a spare Android phone. Version 1.0 adds a way to take over the phone's screen remotely and a built-in browser. You need your own AI assistant to connect."
+      },
+      "use": {
+        "ko": "개인 정보가 없는 공기계에 깔고, 배포한 모바일 화면을 열어 가입이나 결제 직전까지 눌러 보게 한 뒤 막힌 곳을 적어 달라고 해 보세요.",
+        "en": "Install it on a spare phone with no personal data, have the assistant open your deployed mobile page and tap through sign-up or up to checkout, and ask it to note where it got stuck."
+      },
+      "tags": [
+        "agent",
+        "app",
+        "ui-review"
+      ],
+      "effort": "large",
+      "needsKey": true,
+      "claim": true,
+      "sponsored": false,
+      "tool": {
+        "url": "https://github.com/HyunSeob/droidpod"
+      },
+      "source": {
+        "title": "피클로 막힌 사이트 다 뚫는 방법 (+ 자주 묻는 질문 5가지 답변)",
+        "url": "https://www.youtube.com/watch?v=EBwxa0NEl1A",
+        "channel": "허드의 AI딸깍",
+        "kind": "youtube",
+        "lang": "ko"
+      }
+    }
+  ],
+  "skipped": 27,
+  "pickIndexes": [
+    28,
+    3,
+    4
+  ],
+  "publishedAt": "2026-12-31T23:06:05Z"
+}
