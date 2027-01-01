@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T08:10:00+09:00",
+  "headline": {
+    "ko": "이미지 한 장을 종이 큐브로 접어 보며 3D 미리보기 화면을 살펴보세요.",
+    "en": "Fold an image into a paper cube and see how its 3D preview works."
+  },
+  "stats": {
+    "total": 18,
+    "youtube": 3,
+    "reddit": 0,
+    "hackernews": 15
+  },
+  "picks": [
+    {
+      "id": "2027-01-02-1",
+      "title": {
+        "ko": "PhotoBomb3D: 이미지를 종이 큐브로 접기",
+        "en": "PhotoBomb3D: fold an image into a paper cube"
+      },
+      "what": {
+        "ko": "이미지를 인쇄해서 종이접기 물풍선 모양의 큐브로 접게 해 주는 웹 도구예요. 접은 모습을 3D로 미리 보여 주고, 접는 순서 애니메이션과 큐브 맵 생성 프롬프트도 들어 있어요. 만든 사람은 AI 에이전트를 합쳐서 30시간쯤 돌려 만들었다고 해요.",
+        "en": "A web tool for printing an image and folding it into an origami water bomb cube. It previews the folded result in 3D and includes folding animations and a prompt for generating cube maps. The maker says it took about 30 combined hours of AI agent runs."
+      },
+      "use": {
+        "ko": "행사 소품이나 작은 굿즈를 만들 때 그림을 올려 접은 모습을 먼저 확인하고, 3D 미리보기가 있는 화면을 만들 때 참고 화면으로 써 보세요.",
+        "en": "Use it to check how artwork will look once folded before printing a small giveaway, or as a reference when you build a screen with a 3D preview."
+      },
+      "tags": [
+        "app",
+        "ui-review"
+      ],
+      "effort": "small",
+      "needsKey": false,
+      "claim": true,
+      "tool": {
+        "url": "https://henrygetz.github.io/PhotoBomb3D/"
+      },
+      "source": {
+        "title": "Show HN: PhotoBomb3D – Print any image and fold it into a 3D cube",
+        "url": "https://news.ycombinator.com/item?id=51143447",
+        "channel": "Hacker News",
+        "kind": "hackernews",
+        "lang": "en"
+      }
+    }
+  ],
+  "skipped": 17,
+  "pickIndexes": [
+    17
+  ],
+  "publishedAt": "2027-01-01T23:51:28Z"
+}
